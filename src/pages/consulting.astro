@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ScheduleButton from '../components/ScheduleButton.astro';
+import { ways, steps, why, services } from '../data/consulting';
+---
+<BaseLayout
+  title="Cybersecurity Consulting and Implementation | Fortium Group"
+  description="Advisory, assessments and project-based implementation: vulnerability management, cloud security, EDR, SIEM, SOAR and incident readiness."
+  path="/consulting"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Consulting', path: '/consulting' }]}
+>
+  <section class="hero hero-compact">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="eyebrow" data-reveal>Build the Fort</p>
+      <h1 data-reveal data-delay="1">From security gaps to <span class="accent">working controls.</span></h1>
+      <p class="hero-sub" data-reveal data-delay="2">We assess your security, deploy the controls and hand them over working.</p>
+      <ScheduleButton label="Book a discovery call" />
+    </div>
+  </section>
+
+  <section style="padding-top:3.5rem">
+    <div class="container">
+      <p class="eyebrow">What we do</p>
+      <div class="grid grid-3" style="margin-top:1rem">
+        {ways.map((w) => (<article class="panel"><h3>{w.name}</h3><p>{w.what}</p><p class="muted">You get: {w.get}</p></article>))}
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <table class="services">
+        <thead><tr><th>Service</th><th>What we do</th><th>What you get</th></tr></thead>
+        <tbody>
+          {services.map(([s, d, g]) => (<tr><th scope="row">{s}</th><td data-label="What we do">{d}</td><td data-label="What you get">{g}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <p class="eyebrow">How every project runs</p>
+      <div class="timeline" style="margin-top:1.5rem">
+        {steps.map((p) => (<div class="timeline-step"><span class="step-num">STEP {p.n}</span><h3>{p.t}</h3><p>{p.d}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <p class="eyebrow">Why Fortium</p>
+      <h2>Built around your problem</h2>
+      <div class="grid grid-3" style="margin-top:2rem">
+        {why.map((w) => (<article class="panel"><h3>{w.t}</h3><p>{w.d}</p></article>))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container" style="text-align:center">
+      <h2>Tell us your priorities.</h2>
+      <p class="lead" style="margin-inline:auto">We will propose a first project with clear scope and deliverables.</p>
+      <p style="margin-top:1.5rem"><ScheduleButton label="Book a discovery call" /></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .services { width:100%; border-collapse:collapse; margin-top:1rem; }
+  .services th, .services td { text-align:left; vertical-align:top; padding:1rem; border-bottom:1px solid var(--border); }
+  .services thead th { font-family:var(--font-mono); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); }
+  .services tbody th { font-weight:600; color:var(--text); width:28%; }
+  @media (max-width:720px) {
+    .services thead { display:none; }
+    .services tr, .services th, .services td { display:block; width:auto !important; }
+    .services tr { border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); margin-bottom:.9rem; padding:.5rem; }
+    .services th, .services td { border:0; padding:.45rem .6rem; }
+    .services td::before { content:attr(data-label); display:block; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  }
+</style>

@@ -5,11 +5,11 @@
       <stop offset="100%" stop-color="#1C1F26"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#A8BDD1"/>
-      <stop offset="100%" stop-color="#C8D1DC"/>
+      <stop offset="0%" stop-color="#FF5533"/>
+      <stop offset="100%" stop-color="#FFB258"/>
     </linearGradient>
     <pattern id="grid" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#A8BDD1" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FF5533" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
@@ -19,17 +19,13 @@
     <path d="M0 -160 L130 -100 V40 C130 130 70 200 0 230 C-70 200 -130 130 -130 40 V-100 Z"
           fill="none" stroke="url(#accent)" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>
     <path d="M0 -80 L60 0 L0 110 L-60 0 Z" fill="url(#accent)" opacity="0.95"/>
-    <path d="M0 -80 L60 0 L-60 0 Z" fill="#A8BDD1" opacity="0.45"/>
+    <path d="M0 -80 L60 0 L-60 0 Z" fill="#FF5533" opacity="0.45"/>
   </g>
   <!-- Tag -->
-  <text x="80" y="118" font-family="JetBrains Mono, monospace" font-size="20" fill="#A8BDD1" letter-spacing="6">FORTIUM GROUP</text>
-  <!-- Headline -->
-  <text x="80" y="235" font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ECEEF3">Cyber &amp; AI Security</text>
-  <text x="80" y="315" font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="url(#accent)">Recruiting, vetted by</text>
-  <text x="80" y="395" font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="url(#accent)">practitioners.</text>
-  <!-- Subline -->
-  <text x="80" y="465" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#9CA3AF">Direct-hire · 5-stage vetting · 7-business-day shortlist target</text>
-  <text x="80" y="503" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#9CA3AF">Gems, not just resumes.</text>
-  <!-- Foot -->
-  <text x="80" y="568" font-family="JetBrains Mono, monospace" font-size="17" fill="#8A919C" letter-spacing="4">PUNITDHUB.GITHUB.IO/BUSINESS-PORTFOLIO</text>
+  <text x="80" y="118" font-family="JetBrains Mono, monospace" font-size="20" fill="#FF5533" letter-spacing="6">FORTIUM GROUP</text>
+  <text x="80" y="255" font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ECEEF3">From security gaps</text>
+  <text x="80" y="335" font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#FF5533">to working controls.</text>
+  <text x="80" y="430" font-family="Inter, Helvetica, Arial, sans-serif" font-size="27" fill="#9CA3AF">Cybersecurity and AI security consulting</text>
+  <text x="80" y="470" font-family="Inter, Helvetica, Arial, sans-serif" font-size="27" fill="#9CA3AF">Advise · Assess · Implement</text>
+  <text x="80" y="568" font-family="JetBrains Mono, monospace" font-size="17" fill="#8A919C" letter-spacing="4">FORTIUMGROUP.CO</text>
 </svg>

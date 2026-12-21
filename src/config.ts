@@ -7,11 +7,11 @@
 
 export const site = {
   name: 'Fortium Group',
-  tagline: 'Gems, not just résumés.',
+  tagline: 'From security gaps to working controls',
   url: 'https://www.fortiumgroup.co',
   base: '',
   description:
-    'Direct-hire recruiting for elite Cyber Security and AI Security talent. Built by industry veterans with 15+ years of pure cyber security domain experience.',
+    'Cybersecurity and AI security consulting: advisory, assessments and implementation for organizations in Canada and the US.',
   email: 'info@fortiumgroup.co',
   linkedin: 'https://www.linkedin.com/company/fortium-group/',
   founded: 2023,
@@ -56,6 +56,11 @@ export const forms = {
  *      that read as noise (threat ticker).
  */
 export const features = {
+  /**
+   * Recruitment arm ("Hold the Fort"). Keep false until the Ontario recruiter
+   * licence is ISSUED and the wording is cleared. See src/recruitment/README.md.
+   */
+  recruitment: false as boolean,
   threatTicker: false,
   constellationCursor: false,
   konamiEasterEgg: false,

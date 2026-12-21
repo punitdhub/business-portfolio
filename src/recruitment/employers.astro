@@ -56,9 +56,9 @@ const jsonLd = [
 <BaseLayout
   title="For Employers — Cyber & AI Security Recruiting"
   description="How Fortium Group vets Cyber and AI Security candidates: 5-stage protocol, 7-business-day shortlist target, 90-day replacement guarantee. Direct-hire, retained, and embedded models."
-  path="/employers"
+  path="/recruitment/employers"
   keywords={['CISO recruiter','cyber security recruiting firm','AI security recruiter','vetting protocol','direct hire security','retained search CISO']}
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'For Employers', path: '/employers' }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'For Employers', path: '/recruitment/employers' }]}
   jsonLd={jsonLd}
 >
   <section class="hero hero-compact">
@@ -183,7 +183,7 @@ const jsonLd = [
           <h2 style="font-size:1.45rem; margin:0">Not sure what to offer? Get a salary benchmark.</h2>
           <p class="muted" style="margin:0.5rem 0 0">Base range, bonus and equity norms, and market tightness for your exact role and location — typically within 2 business days.</p>
         </div>
-        <a class="btn btn-primary" href={`${base}/salary-benchmark/`}>Request benchmark <span class="btn-arrow">→</span></a>
+        <a class="btn btn-primary" href={`${base}/recruitment/salary-benchmark/`}>Request benchmark <span class="btn-arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -196,13 +196,13 @@ const jsonLd = [
         <article class="panel" data-reveal>
           <h3>Cyber Security</h3>
           <ul style="padding-left:1.1rem; color:var(--text-muted); margin:0; columns:2; column-gap:1.5rem; font-size:0.92rem">
-            {cyberRoles.map((r) => { const s = roleLink(r); return <li style="margin-bottom:0.2rem">{s ? <a href={`${base}/roles/${s}/`}>{r}</a> : r}</li>; })}
+            {cyberRoles.map((r) => { const s = roleLink(r); return <li style="margin-bottom:0.2rem">{s ? <a href={`${base}/recruitment/roles/${s}/`}>{r}</a> : r}</li>; })}
           </ul>
         </article>
         <article class="panel" data-reveal data-delay="1">
           <h3>AI Security</h3>
           <ul style="padding-left:1.1rem; color:var(--text-muted); margin:0; columns:2; column-gap:1.5rem; font-size:0.92rem">
-            {aiSecurityRoles.map((r) => { const s = roleLink(r); return <li style="margin-bottom:0.2rem">{s ? <a href={`${base}/roles/${s}/`}>{r}</a> : r}</li>; })}
+            {aiSecurityRoles.map((r) => { const s = roleLink(r); return <li style="margin-bottom:0.2rem">{s ? <a href={`${base}/recruitment/roles/${s}/`}>{r}</a> : r}</li>; })}
           </ul>
         </article>
       </div>

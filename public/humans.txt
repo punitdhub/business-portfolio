@@ -4,7 +4,7 @@ Site: https://www.linkedin.com/company/fortium-group/
 Location: Worldwide (Remote-first)
 
 /* THANKS */
-Practitioner network · active security operators
+Security community
 
 /* SITE */
 Last update: 2026

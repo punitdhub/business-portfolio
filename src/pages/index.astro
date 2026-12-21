@@ -1,295 +1,125 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroOrb from '../components/HeroOrb.astro';
-import DossierCard from '../components/DossierCard.astro';
-import TerminalHero from '../components/TerminalHero.astro';
+import Gate from '../components/consulting/Gate.astro';
 import InquiryForm from '../components/InquiryForm.astro';
-import StatCounter from '../components/StatCounter.astro';
-import ScheduleButton from '../components/ScheduleButton.astro';
-import StatusBadge from '../components/StatusBadge.astro';
-import Icon from '../components/Icon.astro';
-import Testimonials from '../components/Testimonials.astro';
-import { stats, statsFootnote } from '../data/stats';
-import { clients, sectors } from '../data/clients';
-import { allRoles } from '../data/roles';
-import { roleLink } from '../data/rolePages';
-import { glossary } from '../data/faqs';
-import { features, site } from '../config';
+import { ways, steps, why } from '../data/consulting';
+import { site, features } from '../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
 const orgLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${site.url}/#org`,
-  name: site.name,
-  url: `${site.url}/`,
-  email: site.email,
-  logo: `${site.url}/logo.png`,
-  image: `${site.url}/og.png`,
-  description:
-    'Direct-hire recruiting agency specializing in Cyber Security and AI Security talent placement. Built by industry veterans with 15+ years of domain experience.',
-  knowsAbout: [
-    'Cyber Security recruiting', 'AI Security recruiting', 'CISO placement',
-    'LLM security engineering', 'Zero Trust architecture', 'Cloud detection engineering',
-    'AppSec engineering', 'AI Red Team recruiting', 'Adversarial ML', 'Security Operations',
-  ],
-  sameAs: ['https://www.linkedin.com/company/fortium-group/'],
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site.url}/#org`,
+  name: site.name, url: `${site.url}/`, email: site.email, logo: `${site.url}/logo.png`, image: `${site.url}/og.png`,
+  description: site.description,
+  knowsAbout: ['Vulnerability management', 'Cloud security', 'Security operations', 'SOAR', 'Incident response', 'AI security'],
+  sameAs: [site.linkedin],
 };
-
-const howToLd = {
-  '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'How Fortium Group Vets Cyber Security Candidates',
-  description:
-    'A five-stage protocol for sourcing, vetting, and placing Most Placeable Candidates (MPCs) in Cyber and AI Security roles.',
-  step: [
-    { '@type': 'HowToStep', position: 1, name: 'Intake calibration', text: 'Working session with the hiring manager to map technical depth, leadership signal, threat model, comp band, and dealbreakers.' },
-    { '@type': 'HowToStep', position: 2, name: 'Practitioner sourcing', text: 'Source candidates through targeted search and professional relationships — including passive candidates not on the open market.' },
-    { '@type': 'HowToStep', position: 3, name: 'Expert technical screen', text: 'A senior security practitioner validates the candidate against your specific threat surface.' },
-    { '@type': 'HowToStep', position: 4, name: 'Cultural and compensation calibration', text: 'Pre-negotiate expectations on package, location, equity, and team fit before final-round interviews.' },
-    { '@type': 'HowToStep', position: 5, name: 'Reference verification', text: 'Backchannel checks with prior security peers — the kind only practitioners can credibly run.' },
-  ],
-};
-
-const definedTermLd = glossary.map((g, i) => ({
-  '@context': 'https://schema.org',
-  '@type': 'DefinedTerm',
-  '@id': `${site.url}/#term-${i}`,
-  name: g.term,
-  description: g.definition,
-  inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Fortium Cyber & AI Security Glossary', url: `${site.url}/` },
-}));
-
-const bento = [
-  { wide: true,  title: '15+ Years In The Trenches',     body: 'Founded by a practitioner with 15+ years inside Cyber Security — not a generalist recruiter.', icon: 'shield' as const },
-  { wide: false, title: 'Expert-Validated Talent',       body: 'Every shortlist is screened by a senior security practitioner before it touches your inbox.',     icon: 'shield-check' as const },
-  { wide: false, title: 'Tactical Speed',                body: 'Target: a vetted shortlist within 7 business days of intake. Vetting happens upstream — before you ever see a resume.',           icon: 'bolt' as const },
-  { wide: true,  title: 'Built For Modern Threats',     body: 'We recruit LLM Security Engineers, AI Red Teamers, Cloud Detection Engineers, AppSec Architects, and Zero Trust leads.', icon: 'layers' as const },
-  { wide: false, title: 'Direct-Hire, Not Drip-Feed',    body: 'Permanent placement only. We commit to fit, not headcount throughput.',                                           icon: 'target' as const },
-];
-
-const process = [
-  { n: '01', t: 'Intake calibration',       d: 'We sit with your hiring manager to map technical depth, leadership signal, and team culture before sourcing.' },
-  { n: '02', t: 'Practitioner sourcing',    d: 'Practitioner-led search surfaces candidates invisible to generalist recruiters.' },
-  { n: '03', t: 'Expert technical screen',  d: 'A senior security practitioner validates skills against the actual threat surface you operate in.' },
-  { n: '04', t: 'Shortlist delivered',      d: '3–5 Most Placeable Candidates land in your inbox, typically within 7 business days.' },
-];
+const gaps = ['Security products only partly deployed or tuned', 'No clear view of which weaknesses matter most', 'Response depends on a few people and memory', 'Leaders and auditors get little evidence'];
+const fixed = ['Agreed coverage, configured and tested', 'Fixes ranked by business impact, with owners', 'Written playbooks the team has rehearsed', 'Clear reporting on risk and progress'];
 ---
 <BaseLayout
-  title="Fortium Group — Cyber & AI Security Recruiting"
-  description="Direct-hire recruiting for Cyber Security and AI Security talent. Built by industry veterans with 15+ years of domain experience. Gems, not just resumes."
+  title="Fortium Group — Cybersecurity and AI Security Consulting"
+  description={site.description}
   path="/"
-  keywords={['cyber security recruiting','AI security recruiting','CISO recruiter','LLM security hiring','AI red team recruiter','direct hire cyber','Zero Trust hiring']}
+  keywords={['cybersecurity consulting', 'AI security consulting', 'vulnerability management', 'security assessment', 'Toronto']}
   breadcrumbs={[{ name: 'Home', path: '/' }]}
-  jsonLd={[orgLd, howToLd, ...definedTermLd]}
+  jsonLd={orgLd}
 >
-  <!-- §1 HERO -->
-  <section class="hero">
-    <div class="mesh-bg" aria-hidden="true"></div>
-    <div class="grid-bg" aria-hidden="true"></div>
-    <HeroOrb />
-    <div class="container hero-inner">
-      <div class="hero-split-grid">
-        <div>
-          <div class="hero-badges" data-reveal>
-            <StatusBadge label="DIRECT-HIRE" tone="green" />
-            <StatusBadge label="CYBER + AI SECURITY" tone="accent" />
-            <StatusBadge label="ACCEPTING NEW MANDATES" tone="amber" />
-          </div>
-          <p class="eyebrow" data-reveal>Cyber & AI Security Recruiting</p>
-          <h1 data-reveal data-delay="1">
-            Hire the people <span class="serif-accent">your threat model</span> actually needs.
-          </h1>
-          <p class="hero-sub" data-reveal data-delay="2">
-            Fortium Group places deeply vetted Cyber & AI Security leaders — validated by practitioners, calibrated to your stack, ready on day one. <span class="serif-accent-plain" style="color:var(--text)">Gems, not just résumés.</span>
-          </p>
-          <div class="hero-cta" data-reveal data-delay="3">
-            <ScheduleButton label="Book intro call" />
-            <a class="btn btn-ghost" href="#network">See how we vet ↓</a>
-          </div>
-        </div>
-        <div class="hero-visual" data-reveal data-delay="2">
-          <DossierCard />
-        </div>
+  <section class="gate-hero">
+    <div class="gate-head">
+      <p class="eyebrow">Cybersecurity and AI security consulting</p>
+      <h1>From security gaps to <span class="accent">working controls.</span></h1>
+    </div>
+    <div class="gate-row">
+      <Gate href={`${base}/consulting/`} name="Build the Fort" line="We help you secure what you run." />
+      {features.recruitment && <Gate id="gate-2" href={`${base}/recruitment/`} name="Hold the Fort" line="We help you hire the people who keep it secure." />}
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <p class="eyebrow" data-reveal>Where we help</p>
+      <h2 data-reveal data-delay="1">From exposed to defensible</h2>
+      <div class="grid grid-2" style="margin-top:2rem">
+        <article class="panel" data-reveal><h3>Common gaps</h3><ul>{gaps.map((g) => <li>{g}</li>)}</ul></article>
+        <article class="panel panel-accent" data-reveal data-delay="1"><h3>Where you get to</h3><ul>{fixed.map((g) => <li>{g}</li>)}</ul></article>
       </div>
     </div>
   </section>
 
-  <!-- §2 VETTING NETWORK — text-led, no decorative graph -->
-  <section id="network" style="padding-top:3.5rem">
-    <div class="container" style="max-width: 920px">
-      <p class="eyebrow" data-reveal>The vetting network</p>
-      <h2 data-reveal data-delay="1">Practitioners vetting practitioners.</h2>
-      <p class="lead" data-reveal data-delay="2">
-        Every Fortium shortlist is screened by a senior security practitioner — someone who has built and run security programs, not a generalist recruiter. No resume theater. Real signal, validated by someone who has done the work.
-      </p>
-      <div class="pill-cloud" style="margin-top:1.75rem" data-reveal data-delay="3">
-        <span class="pill"><span class="dot"></span>Active practitioners only</span>
-        <span class="pill"><span class="dot"></span>CISO &amp; security leadership</span>
-        <span class="pill"><span class="dot"></span>Red Team &amp; offensive</span>
-        <span class="pill"><span class="dot"></span>AI &amp; ML security</span>
-        <span class="pill"><span class="dot"></span>Cloud &amp; detection</span>
-        <span class="pill"><span class="dot"></span>AppSec &amp; product security</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- §3 LOGO RAIL — real clients (src/data/clients.ts), else sectors -->
   <section class="section-tight">
     <div class="container">
-      {clients.length > 0 ? (
-        <>
-          <p class="eyebrow" data-reveal style="justify-content:center; display:flex">Trusted by security teams at</p>
-          <div class="logo-rail" data-reveal data-delay="1" aria-label="Client roster">
-            {clients.map((c) => (
-              <span class="client">{c.logo ? <img src={`${base}${c.logo}`} alt={c.name} loading="lazy" /> : c.name}</span>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <p class="eyebrow" data-reveal style="justify-content:center; display:flex">Built for security teams in</p>
-          <div class="logo-rail" data-reveal data-delay="1" aria-label="Sectors we hire for">
-            {sectors.map((s) => <span class="client">{s}</span>)}
-          </div>
-        </>
-      )}
-    </div>
-  </section>
-
-  <!-- §4 USP BENTO -->
-  <section id="bento">
-    <div class="container">
-      <p class="eyebrow" data-reveal>Why Fortium</p>
-      <h2 data-reveal data-delay="1">A vetting protocol built <span class="serif-accent">by security people</span>, for security people.</h2>
-      <div class="bento" style="margin-top:2.5rem">
-        {bento.map((t, i) => (
-          <article class={`panel bento-tile ${t.wide ? 'tile-wide' : 'tile-square'}`} data-reveal data-delay={(i % 4) + 1}>
-            <span class="bento-icon"><Icon name={t.icon} size={26} strokeWidth={1.5} /></span>
-            <h3>{t.title}</h3>
-            <p>{t.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- §5 ANSWER BLOCK (AEO + Speakable) -->
-  <section class="section-tight">
-    <div class="container">
-      <article class="answer-block" data-reveal>
-        <h2>What is a "Most Placeable Candidate"?</h2>
-        <p>
-          A <strong>Most Placeable Candidate (MPC)</strong> is a pre-vetted Cyber Security or AI Security professional whose technical depth, leadership signal, compensation expectations, and cultural fit have been independently validated by an active industry practitioner. The MPC framework is designed to cut hiring-manager interview load: you meet 3–5 candidates who have already cleared a practitioner-led technical screen, instead of sifting through dozens of resumes.
-        </p>
+      <article class="panel panel-accent" data-reveal style="padding:2.25rem">
+        <p class="eyebrow">Start here</p>
+        <h2>Security baseline assessment</h2>
+        <div class="grid grid-3" style="margin-top:1.5rem">
+          <div><h3>We review</h3><p>Identity and cloud settings; endpoint, email and network controls; vulnerabilities, backups and incident readiness.</p></div>
+          <div><h3>You get</h3><p>A short summary for leadership, risks ranked with a fix for each, and gaps mapped to ISO 27001, SOC 2 or your insurer’s questions.</p></div>
+          <div><h3>Terms</h3><p>Fixed scope and price agreed in writing. No obligation to buy more.</p></div>
+        </div>
+        <p style="margin:1.5rem 0 0"><a class="btn btn-primary" href="#contact">Ask about an assessment <span class="btn-arrow">→</span></a></p>
       </article>
     </div>
   </section>
 
-  <!-- §6 ROLES -->
-  <section id="roles">
-    <div class="container">
-      <p class="eyebrow" data-reveal>Practice areas</p>
-      <h2 data-reveal data-delay="1">Roles we place.</h2>
-      <p class="lead" data-reveal data-delay="2">
-        From first-CISO hires at growth-stage startups to AI Red Team builds inside large enterprises — Fortium covers the full Cyber and AI Security stack.
-      </p>
-      <div class="pill-cloud" style="margin-top:2rem" data-reveal data-delay="3">
-        {allRoles.map((r) => {
-          const slug = roleLink(r);
-          return slug
-            ? <a class="pill" href={`${base}/roles/${slug}/`}><span class="dot"></span>{r}</a>
-            : <span class="pill"><span class="dot"></span>{r}</span>;
-        })}
-      </div>
-      <p data-reveal style="margin-top:1.25rem">
-        <a href={`${base}/roles/`}>Browse role hiring guides — skills, salaries, interview questions →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- §7 PROCESS TIMELINE -->
   <section>
     <div class="container">
-      <p class="eyebrow" data-reveal>The vetting protocol</p>
-      <h2 data-reveal data-delay="1">From brief to shortlist — target: 7 business days.</h2>
-      <div class="timeline" style="margin-top:2.5rem">
-        {process.map((p, i) => (
-          <div class="timeline-step" data-reveal data-delay={(i % 4) + 1}>
-            <span class="step-num">STEP {p.n}</span>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-          </div>
+      <p class="eyebrow" data-reveal>Three ways to work with us</p>
+      <div class="grid grid-3" style="margin-top:1.5rem">
+        {ways.map((w, i) => (
+          <article class="panel" data-reveal data-delay={i + 1}><h3>{w.name}</h3><p>{w.what}</p><p class="muted">You get: {w.get}</p></article>
         ))}
       </div>
+      <p style="margin-top:1.25rem"><a class="text-accent" href={`${base}/consulting/`}>See all services →</a></p>
     </div>
   </section>
 
-  <!-- §8 STAT BAND -->
+  <section>
+    <div class="container">
+      <p class="eyebrow" data-reveal>How a project runs</p>
+      <div class="timeline" style="margin-top:1.5rem">
+        {steps.map((p, i) => (
+          <div class="timeline-step" data-reveal data-delay={i + 1}><span class="step-num">STEP {p.n}</span><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:1.25rem">30-day warranty from go-live: we fix faults in what we configured.</p>
+    </div>
+  </section>
+
   <section class="section-tight">
     <div class="container">
-      <div class="stat-band" data-reveal>
-        {stats.map((s) => <StatCounter value={s.value} label={s.label} />)}
+      <p class="eyebrow" data-reveal>Why Fortium</p>
+      <h2 data-reveal data-delay="1">Built around your problem</h2>
+      <div class="grid grid-3" style="margin-top:2rem">
+        {why.map((w, i) => (<article class="panel" data-reveal data-delay={i + 1}><h3>{w.t}</h3><p>{w.d}</p></article>))}
       </div>
-      <p class="dim text-mono caption" style="margin-top:0.9rem; text-align:center">
-        {statsFootnote}
-      </p>
     </div>
   </section>
 
-  <Testimonials audience="employer" heading="What hiring leaders say." />
-
-  <!-- §9 TERMINAL (collapsible easter egg, no longer dominant) -->
-  {features.terminalSection && (
-    <section class="section-tight">
-      <div class="container" style="max-width: 900px">
-        <details class="shell-collapse">
-          <summary>
-            <span><span class="text-accent-2">$</span> open shell — explore Fortium via terminal commands</span>
-          </summary>
-          <div class="shell-inner">
-            <p class="muted" style="font-size:0.92rem; margin: 0.5rem 0 1.25rem">
-              For the curious: type <code class="text-mono text-accent">help</code> to see what's available. Try <code class="text-mono text-accent">whoami</code>, <code class="text-mono text-accent">mission</code>, or <code class="text-mono text-accent">book</code>.
-            </p>
-            <TerminalHero />
-          </div>
-        </details>
-      </div>
-    </section>
-  )}
-
-  <!-- §10 FINAL CTA -->
-  <section>
+  <section id="contact">
     <div class="container">
       <div class="split">
         <div data-reveal>
           <p class="eyebrow">Start the conversation</p>
-          <h2>Tell us who you need. We'll bring the gem.</h2>
-          <p class="lead">
-            Brief us on the role, the team, and the urgency. You'll have a qualified shortlist faster than your next sprint review.
-          </p>
-          <p class="muted text-mono" style="font-size:0.85rem">
-            — Punit Dwivedi
-          </p>
+          <h2>Tell us your priorities.</h2>
+          <p class="lead">We will propose a first project with clear scope and deliverables.</p>
         </div>
-        <div class="panel panel-accent" data-reveal data-delay="1">
-          <InquiryForm audience="client" />
-        </div>
+        <div class="panel panel-accent" data-reveal data-delay="1"><InquiryForm audience="consulting" /></div>
       </div>
     </div>
   </section>
-
-  <!-- Hidden glossary — semantic gold for GEO, no aesthetic impact -->
-  <section class="sr-only">
-    <h2>Glossary</h2>
-    <dl>
-      {glossary.map((g) => (
-        <>
-          <dt>{g.term}</dt>
-          <dd>{g.definition}</dd>
-        </>
-      ))}
-    </dl>
-  </section>
 </BaseLayout>
+
+<style>
+  .doors { display:flex; flex-wrap:wrap; justify-content:center; gap:2.5rem; }
+</style>
+
+<style>
+  /* The gate scene stays in the dark palette in both light and dark mode. */
+  .gate-hero { display:flex; flex-direction:column; height:calc(100svh - 68px); min-height:600px; max-height:1000px; padding:0; overflow:hidden;
+    background:linear-gradient(#0B0D12, #2A2230 45%, #14161B); }
+  .gate-head { text-align:center; padding:1.5rem 1rem .5rem; }
+  .gate-head .eyebrow { color:#A5ACB8; justify-content:center; margin-bottom:.6rem; }
+  .gate-head h1 { color:#ECEEF3; font-size:clamp(1.7rem, 3.4vw, 2.8rem); margin:0; max-width:none; }
+  .gate-head .accent { color:#FF5533; }
+  .gate-row { flex:1; display:flex; min-height:0; }
+</style>

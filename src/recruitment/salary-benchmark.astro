@@ -40,9 +40,9 @@ const jsonLd = [
 <BaseLayout
   title="Free Cyber & AI Security Salary Benchmark"
   description="Get a free compensation snapshot for any Cyber or AI Security role: base range, bonus and equity norms, and market tightness for your level and location. Typically delivered within 2 business days."
-  path="/salary-benchmark"
+  path="/recruitment/salary-benchmark"
   keywords={['cyber security salary benchmark', 'AI security salary', 'security compensation data', 'CISO salary benchmark', 'SOC analyst salary']}
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Salary Benchmark', path: '/salary-benchmark' }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Salary Benchmark', path: '/recruitment/salary-benchmark' }]}
   jsonLd={jsonLd}
 >
   <section class="hero hero-compact">
@@ -86,7 +86,7 @@ const jsonLd = [
       <p class="lead" data-reveal data-delay="2">Each hiring guide includes indicative 2026 US salary ranges with sources.</p>
       <div class="pill-cloud" style="margin-top:1.25rem" data-reveal data-delay="3">
         {rolePages.map((r) => (
-          <a class="pill" href={`${base}/roles/${r.slug}/#salary`}><span class="dot"></span>{r.title}</a>
+          <a class="pill" href={`${base}/recruitment/roles/${r.slug}/#salary`}><span class="dot"></span>{r.title}</a>
         ))}
       </div>
     </div>

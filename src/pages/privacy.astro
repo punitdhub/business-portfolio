@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, legal } from '../config';
 
+import { features } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <BaseLayout
   title="Privacy Policy — Fortium Group"
-  description="How Fortium Group collects, uses, stores, and protects the personal information of candidates, clients, and website visitors."
+  description="How Fortium Group collects, uses, stores, and protects the personal information of clients and website visitors."
   path="/privacy"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }]}
 >
@@ -26,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="container legal">
       <h2>Who we are</h2>
       <p>
-        {site.name} is the operating name of 1000538650 Ontario Inc., a recruiting firm based in Ontario, Canada, placing Cyber Security and AI Security professionals ("we", "us"). We are responsible for the personal information we collect, including information submitted through this website, under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). Contact us about anything in this policy at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        {site.name} is the operating name of 1000538650 Ontario Inc., a cybersecurity consulting firm based in Ontario, Canada ("we", "us"). We are responsible for the personal information we collect, including information submitted through this website, under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). Contact us about anything in this policy at <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
       <p>
         Our Privacy Officer is accountable for our compliance with this policy and can be reached at <a href={`mailto:${site.email}`}>{site.email}</a>.
@@ -34,42 +35,45 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       <h2>What we collect</h2>
       <ul>
-        <li><strong>Information you submit through our forms:</strong> your name, email address, and message, plus — depending on the form — your current title, LinkedIn or portfolio link, the role you are hiring for, and hiring urgency.</li>
-        <li><strong>Information you share later in the process:</strong> for candidates, this may include your résumé, career history, compensation expectations, and references you authorize us to contact.</li>
-        <li><strong>Technical data:</strong> our hosting provider receives standard request data such as your IP address and browser type when you load the site. Fonts are served from this site itself, not a third party. We do not run analytics, advertising, or tracking cookies.</li>
+        <li><strong>Information you submit through our forms:</strong> your name, email address, message, what you need help with and your timing.</li>
+        <li><strong>Information you share during an engagement:</strong> contact details and information about your systems that the agreed work needs, handled under a confidentiality agreement.</li>
+        <li><strong>Technical data:</strong> our hosting provider receives standard request data such as your IP address and browser type when you load the site. Fonts are served from this site itself. We do not run analytics, advertising, or tracking cookies.</li>
         <li><strong>Local preferences:</strong> your light/dark theme choice is stored in your own browser (localStorage). It never leaves your device.</li>
       </ul>
 
       <h2>How we use it</h2>
       <ul>
-        <li>To reply to your inquiry and schedule conversations.</li>
-        <li>For candidates: to assess fit and, <strong>only with your explicit consent for each opportunity</strong>, to introduce you to a hiring company.</li>
-        <li>For employers: to understand and deliver your search.</li>
+        <li>To reply to your enquiry and schedule conversations.</li>
+        <li>To scope and deliver the work you ask for.</li>
         <li>To meet legal, accounting, and record-keeping obligations.</li>
       </ul>
       <p>
-        We collect, use, and disclose personal information only with your consent, or where the law permits it without consent. Where GDPR or UK GDPR applies, our legal bases are your consent, steps taken at your request before entering into an engagement, and our legitimate interest in running a recruiting business. We never sell your personal information, and we never use it for automated decision-making or profiling.
+        We collect, use, and disclose personal information only with your consent, or where the law permits it without consent. Where GDPR or UK GDPR applies, our legal bases are your consent, steps taken at your request before entering into an engagement, and our legitimate interest in running our business. We never sell your personal information, and we never use it for automated decision-making or profiling.
+      </p>
+
+      <h2>Information sent through an earlier version of this site</h2>
+      <p>
+        If you sent us a résumé or a hiring enquiry, we keep it for up to {legal.candidateRetentionMonths} months after our last contact, delete it sooner on request, and do not share it with any company without your consent.
       </p>
 
       <h2>Who we share it with</h2>
       <ul>
-        <li><strong>Hiring companies</strong> — candidate details are shared only after you approve a specific introduction.</li>
-        <li><strong>Formspree</strong> — processes website form submissions and delivers them to us by email.</li>
-        <li><strong>GitHub Pages</strong> — hosts this website.</li>
-        <li><strong>Microsoft 365</strong> — our company email and file storage.</li>
-        <li><strong>Our recruiting software</strong> — an applicant tracking system and an email outreach tool that store candidate and client records.</li>
-        <li><strong>Authorities</strong> — only where required by law.</li>
+        <li><strong>Formspree</strong>: processes website form submissions and delivers them to us by email.</li>
+        <li><strong>GitHub Pages</strong>: hosts this website.</li>
+        <li><strong>Microsoft 365</strong>: our company email and file storage.</li>
+        <li><strong>Our business software</strong>: contact management and email tools that store client and contact records.</li>
+        <li><strong>Authorities</strong>: only where required by law.</li>
       </ul>
       <p>Some of these providers are located in the United States or other countries, so your information may be stored and processed outside Canada and may be accessible to courts, law enforcement, and national security authorities there. Where GDPR or UK GDPR applies, transfers rely on appropriate safeguards such as Standard Contractual Clauses.</p>
 
       <h2>How long we keep it</h2>
       <p>
-        Candidate profiles are kept for up to {legal.candidateRetentionMonths} months after our last contact so we can tell you about relevant new roles, then deleted. Inquiries that do not lead to an engagement are deleted once they are resolved. You can ask us to delete your information sooner at any time.
+        Enquiries that do not lead to an engagement are deleted once they are resolved. Engagement records are kept as the agreement and the law require. You can ask us to delete your information sooner.
       </p>
 
       <h2>How we protect it</h2>
       <p>
-        All traffic to this site and to our form provider is encrypted in transit (HTTPS/TLS). Access to candidate and client information is limited to the people working on your search.
+        All traffic to this site and to our form provider is encrypted in transit (HTTPS/TLS). Access to client information is limited to the people working on your engagement.
       </p>
 
       <h2>Your rights</h2>

@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
     <title>${esc(site.name)} Insights</title>
     <link>${site.url}/insights/</link>
     <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Practitioner-written guides, industry insights and threat briefs for Cyber and AI Security leaders.</description>
+    <description>Security news analysis and threat briefs from Fortium Group.</description>
     <language>en-us</language>
 ${items}
   </channel>

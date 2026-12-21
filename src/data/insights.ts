@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { features } from '../config';
 
 export type Insight = CollectionEntry<'insights'>;
 export type InsightKind = Insight['data']['kind'];
@@ -18,7 +19,9 @@ export async function getAllInsights(): Promise<Insight[]> {
       throw new Error(`Insights article "${p.id}" uses a reserved slug; rename the file.`);
     }
   }
-  return all.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+  // Hiring guides belong to the recruitment arm.
+  const visible = features.recruitment ? all : all.filter((p) => p.data.kind !== 'guide');
+  return visible.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 }
 
 /** Hiring guides (kind: guide), the main grid on /insights/. */

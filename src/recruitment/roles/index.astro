@@ -15,16 +15,16 @@ const jsonLd = {
     '@type': 'ListItem',
     position: i + 1,
     name: `How to hire ${article(r.title)} ${r.title}`,
-    url: `${site.url}/roles/${r.slug}/`,
+    url: `${site.url}/recruitment/roles/${r.slug}/`,
   })),
 };
 ---
 <BaseLayout
   title="Cyber & AI Security Hiring Guides by Role"
   description="Role-by-role hiring guides for Cyber and AI Security: responsibilities, skills, certifications, 2026 salary ranges, interview questions, and red flags."
-  path="/roles"
+  path="/recruitment/roles"
   keywords={['cyber security hiring guide', 'AI security hiring guide', 'security role salaries 2026', 'security interview questions']}
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Roles', path: '/roles' }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Roles', path: '/recruitment/roles' }]}
   jsonLd={jsonLd}
 >
   <section class="hero hero-compact">
@@ -46,7 +46,7 @@ const jsonLd = {
           <h2 class="eyebrow" data-reveal>{p}</h2>
           <div class="grid grid-3" style="margin-top:1rem">
             {list.map((r, i) => (
-              <a class="panel role-card" href={`${base}/roles/${r.slug}/`} data-reveal data-delay={(i % 3) + 1}>
+              <a class="panel role-card" href={`${base}/recruitment/roles/${r.slug}/`} data-reveal data-delay={(i % 3) + 1}>
                 <h3>{r.title}</h3>
                 <p class="muted">{r.summary}</p>
                 <span class="text-accent">Read guide →</span>
@@ -66,8 +66,8 @@ const jsonLd = {
         {allRoles.map((r) => <span class="pill"><span class="dot"></span>{r}</span>)}
       </div>
       <div class="hero-cta" style="margin-top:2rem">
-        <a class="btn btn-primary" href={`${base}/employers/#brief`}>Brief us on a role <span class="btn-arrow">→</span></a>
-        <a class="btn btn-ghost" href={`${base}/salary-benchmark/`}>Get a salary benchmark</a>
+        <a class="btn btn-primary" href={`${base}/recruitment/employers/#brief`}>Brief us on a role <span class="btn-arrow">→</span></a>
+        <a class="btn btn-ghost" href={`${base}/recruitment/salary-benchmark/`}>Get a salary benchmark</a>
       </div>
     </div>
   </section>

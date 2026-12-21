@@ -2,7 +2,7 @@
 import { forms } from '../config';
 
 export interface Props {
-  audience?: 'client' | 'candidate' | 'general' | 'benchmark';
+  audience?: 'client' | 'candidate' | 'general' | 'benchmark' | 'consulting';
   compact?: boolean;
   /** Pre-fills the "Role" field (client and benchmark forms). */
   defaultRole?: string;
@@ -15,6 +15,7 @@ const subject =
   audience === 'client' ? 'New employer inquiry'
   : audience === 'candidate' ? 'New candidate inquiry'
   : audience === 'benchmark' ? 'Salary benchmark request'
+  : audience === 'consulting' ? 'New consulting enquiry'
   : 'New Fortium inquiry';
 ---
 <form
@@ -60,6 +61,24 @@ const subject =
         <label for={`if-urgency-${audience}`}>Urgency</label>
         <svg class="field-select-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9" /></svg>
       </div>
+    </div>
+  )}
+
+  {audience === 'consulting' && (
+    <div class="form-row">
+      {[
+        { id: 'need', label: 'Help needed with', options: ['Security baseline assessment', 'Vulnerability management', 'Cloud security', 'Endpoint / EDR', 'SIEM, SOAR or SOC setup', 'Incident response readiness', 'Security review or architecture', 'Something else'] },
+        { id: 'timing', label: 'Timing', options: ['Within 30 days', 'In 1–2 quarters', 'Exploring'] },
+      ].map((f) => (
+        <div class="field">
+          <select id={`if-${f.id}-${audience}`} name={f.id} required>
+            <option value="" disabled selected hidden></option>
+            {f.options.map((o) => <option>{o}</option>)}
+          </select>
+          <label for={`if-${f.id}-${audience}`}>{f.label}</label>
+          <svg class="field-select-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9" /></svg>
+        </div>
+      ))}
     </div>
   )}
 
@@ -121,7 +140,9 @@ const subject =
     <div class="field">
       <textarea id={`if-msg-${audience}`} name="message" required={audience !== 'benchmark'} placeholder=" "></textarea>
       <label for={`if-msg-${audience}`}>
-        {audience === 'candidate'
+        {audience === 'consulting'
+          ? 'What is going on, and what would a good result look like?'
+          : audience === 'candidate'
           ? 'What kind of role are you looking for?'
           : audience === 'client'
             ? 'Tell us about the role, the team, and the threat surface'

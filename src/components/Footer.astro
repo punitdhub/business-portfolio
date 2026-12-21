@@ -1,8 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import ScheduleButton from './ScheduleButton.astro';
-import { site } from '../config';
-import { rolePages } from '../data/rolePages';
+import { site, features } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const year = new Date().getFullYear();
 ---
@@ -12,7 +11,7 @@ const year = new Date().getFullYear();
       <div>
         <Logo height={28} />
         <p class="muted" style="margin-top:1rem; max-width:36ch; font-size:0.92rem;">
-          Direct-hire recruiting for Cyber & AI Security teams. <span class="gradient-text">Gems, not just resumes.</span>
+          Cybersecurity and AI security consulting. <span class="gradient-text">From security gaps to working controls.</span>
         </p>
         <div style="margin-top:1.25rem">
           <ScheduleButton variant="ghost" />
@@ -22,19 +21,20 @@ const year = new Date().getFullYear();
         <h4>Sitemap</h4>
         <ul>
           <li><a href={`${base}/`}>Home</a></li>
+          <li><a href={`${base}/consulting/`}>Consulting</a></li>
+          {features.recruitment && <li><a href={`${base}/recruitment/`}>Recruitment</a></li>}
           <li><a href={`${base}/about/`}>About</a></li>
-          <li><a href={`${base}/employers/`}>For Employers</a></li>
-          <li><a href={`${base}/candidates/`}>For Candidates</a></li>
           <li><a href={`${base}/insights/`}>Insights</a></li>
-          <li><a href={`${base}/salary-benchmark/`}>Salary Benchmark</a></li>
           <li><a href={`${base}/contact/`}>Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Practice Areas</h4>
+        <h4>Services</h4>
         <ul>
-          {rolePages.map((r) => <li><a href={`${base}/roles/${r.slug}/`}>{r.short}</a></li>)}
-          <li><a href={`${base}/roles/`}>All hiring guides →</a></li>
+          <li><a href={`${base}/consulting/#services`}>Vulnerability management</a></li>
+          <li><a href={`${base}/consulting/#services`}>Cloud security</a></li>
+          <li><a href={`${base}/consulting/#services`}>SIEM, SOAR and SOC setup</a></li>
+          <li><a href={`${base}/consulting/#services`}>Security assessments</a></li>
         </ul>
       </div>
       <div>
@@ -50,9 +50,8 @@ const year = new Date().getFullYear();
       <span>© {year} {site.name}. All rights reserved. · <a href={`${base}/privacy/`}>Privacy</a> · <a href={`${base}/terms/`}>Terms</a></span>
       <span class="live-status">
         <span class="dot" aria-hidden="true"></span>
-        <span>Accepting new mandates · Reply within 1 business day</span>
+        <span>Reply within 1 business day</span>
       </span>
     </div>
   </div>
 </footer>
-

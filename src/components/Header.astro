@@ -2,15 +2,15 @@
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import ScheduleButton from './ScheduleButton.astro';
+import { features } from '../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(/\/$/, '');
 
 const links = [
+  { href: `${base}/consulting/`, label: 'Consulting' },
+  ...(features.recruitment ? [{ href: `${base}/recruitment/`, label: 'Recruitment' }] : []),
   { href: `${base}/about/`, label: 'About' },
-  { href: `${base}/employers/`, label: 'Employers' },
-  { href: `${base}/candidates/`, label: 'Candidates' },
-  { href: `${base}/roles/`, label: 'Roles' },
   { href: `${base}/insights/`, label: 'Insights' },
   { href: `${base}/contact/`, label: 'Contact' },
 ];
