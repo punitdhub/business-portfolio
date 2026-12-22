@@ -84,7 +84,7 @@ const subject =
       <div class="field">
         <select id={`if-need-${audience}`} name="need" required>
           <option value="" disabled selected hidden>Choose one</option>
-          {['Not sure yet', 'Security baseline assessment', ...areas.flatMap((a) => a.services.map((v) => v.name)), 'Something else'].map((o) => <option>{o}</option>)}
+          {['Not sure yet', 'Security Baseline Assessment', ...areas.flatMap((a) => a.services.map((v) => v.name)), 'Something else'].map((o) => <option>{o}</option>)}
         </select>
         <label for={`if-need-${audience}`}>Help needed with</label>
         <svg class="field-select-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9" /></svg>

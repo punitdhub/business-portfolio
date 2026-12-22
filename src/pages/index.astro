@@ -16,17 +16,17 @@ const orgLd = {
 
 const proof = [
   ['Business risk first', 'Priorities based on what a problem could cost you'],
-  ['Customized for your business', 'Advice shaped around your team and budget'],
+  ['Customized for your business', 'Advice shaped around your team and requirements'],
   ['Certified leadership', 'Recognized credentials in security, management and cloud'],
 ];
 const questions = [
-  ['Can an attacker reach the systems our business runs on?', 'We assess the routes into your critical applications and show what to close first', 'Security assessments · Vulnerability management · Security architecture · Network and internet'],
-  ['Is the product we sell safe to put in our customers’ hands?', 'We review its design, access, data handling and release process, and rank what to fix', 'Product security review'],
-  ['If we are hit tomorrow, can we keep operating?', 'We set up early detection and rehearse the response with your team', 'Incident response readiness · SIEM, SOAR and SOC setup'],
-  ['Are we moving to cloud faster than we are securing it?', 'We design controls into the move and show which existing gaps to fix', 'Cloud security · Security architecture'],
-  ['Is AI putting our sensitive data at risk?', 'We show where AI is in use, what data it reaches and what rules it needs', 'AI security review'],
-  ['Could one stolen login or phishing email become a breach?', 'We tighten email and device defenses and prepare your staff', 'Email and anti-phishing · Endpoint and EDR · Security awareness'],
-  ['Can we show our board and insurer that our controls work?', 'We test the controls, rank the risks and give you evidence you can stand behind', 'Security assessments'],
+  ['Can an attacker reach the systems our business runs on?', 'We assess the routes into your critical applications and show what to close first', 'Security Assessments · Vulnerability Management · Security Architecture · Network and Internet'],
+  ['Is the product we sell safe to put in our customers’ hands?', 'We review its design, access, data handling and release process, and rank what to fix', 'Product Security Review'],
+  ['If we are hit tomorrow, can we keep operating?', 'We set up early detection and rehearse the response with your team', 'Incident Response Readiness · SIEM, SOAR and SOC Setup'],
+  ['Are we moving to cloud faster than we are securing it?', 'We design controls into the move and show which existing gaps to fix', 'Cloud Security · Security Architecture'],
+  ['Is AI putting our sensitive data at risk?', 'We show where AI is in use, what data it reaches and what rules it needs', 'AI Security Review'],
+  ['Could one stolen login or phishing email become a breach?', 'We tighten email and device defenses and prepare your staff', 'Email and Anti-Phishing · Endpoint and EDR · Security Awareness'],
+  ['Can we show our board and insurer that our controls work?', 'We test the controls, rank the risks and give you evidence you can stand behind', 'Security Assessments'],
 ];
 const baseline = [
   ['Critical applications', 'What an attack on them would cost the business'],
@@ -74,7 +74,7 @@ const next = [
       <p class="f-lead hm-lead">Cybersecurity and AI security consulting for small and mid-sized businesses in Canada and the US. We assess your risks, advise on what to do first and implement the fixes with your team.</p>
       <div class="hm-btns">
         <a class="f-btn" href={`${base}/contact/`}>Book a discovery call</a>
-        <a class="f-btn f-btn2" href="#baseline">See the baseline assessment</a>
+        <a class="f-btn f-btn2" href="#baseline">See the Baseline Assessment</a>
       </div>
     </div>
   </section>
@@ -134,9 +134,7 @@ const next = [
       <div class="bl-top">
         <div>
           <h2 class="f-h2">Where do we stand? Start with a security baseline.</h2>
-          <p class="f-lead" style="margin-bottom:28px">A fixed-scope assessment that shows leadership what the business could lose, and what to do first.</p>
-          <a class="f-btn" href="#contact">Ask about an assessment</a>
-          <p class="f-mut" style="margin-top:16px">Scope and price agreed in writing.<br />No obligation to buy more.</p>
+          <p class="f-lead">A fixed-scope assessment that shows leadership what the business could lose, and what to do first.</p>
         </div>
         <dl class="bl-areas">
           {baseline.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
@@ -156,7 +154,11 @@ const next = [
       <div class="next-step">
         <h3>The assessment is only the first step</h3>
         <p class="f-mut">It shows where you stand. From there, we can advise, implement or look deeper, using any of the services above.</p>
-        <a href="#services">See all services ↑</a>
+        <div class="next-actions">
+          <a class="f-btn" href="#contact">Ask about an assessment</a>
+          <a href="#services">See all services ↑</a>
+        </div>
+        <p class="f-mut next-note">Scope and price agreed in writing. No obligation to buy more.</p>
       </div>
     </div>
   </section>
@@ -211,8 +213,21 @@ const next = [
       });
       if (focus) t.focus();
     }
+    function head() {
+      var h = document.querySelector('.site-header');
+      var px = h ? h.offsetHeight : 0;
+      document.documentElement.style.setProperty('--head-h', px + 'px');
+      return px;
+    }
+    head();
+    // If the pinned tabs are tapped part-way down a list, start the new list at the top.
+    function toTop() {
+      if (!window.matchMedia('(max-width: 900px)').matches) return;
+      var y = root.getBoundingClientRect().top - head();
+      if (y < 0) window.scrollBy({ top: y, behavior: 'instant' });
+    }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('click', function () { show(t); toTop(); });
       t.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
         if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
@@ -291,7 +306,9 @@ const next = [
   .doc-p { color:var(--accent); font-weight:700; }
   .next-step { margin-top:48px; border-top:2px solid var(--accent); padding-top:30px; }
   .next-step h3 { font-size:clamp(1.5rem,2.6vw,2rem); margin-bottom:10px; }
-  .next-step a { font-weight:700; font-size:1.125rem; }
+  .next-actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px 32px; margin-top:24px; }
+  .next-actions a:not(.f-btn) { font-weight:700; font-size:1.125rem; }
+  .next-note { margin:16px 0 0; }
 
   .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
   .steps li { border-top:2px solid var(--accent); padding-top:22px; display:flex; flex-direction:column; margin:0; }
@@ -314,17 +331,18 @@ const next = [
     .q-head { display:none; }
     .q-list li { grid-template-columns:36px 1fr; gap:12px 16px; align-items:start; }
     .q-a { grid-column:2; }
-    .sel.is-tabbed, .bl-top, .ct { grid-template-columns:1fr; }
+    .bl-top, .ct { grid-template-columns:1fr; }
+    .sel.is-tabbed { display:block; }
+    .is-tabbed .sel-tabs { display:grid; grid-template-columns:1fr 1fr; position:sticky; top:var(--head-h,68px); z-index:20; background:var(--bg); border-bottom:2px solid var(--accent); }
+    .sel-tabs button { padding:12px; border-left-width:3px; border-right:1px solid var(--border); }
+    .sel-tabs strong { font-size:1rem; line-height:1.3; margin:0; }
+    .sel-tabs span { display:none; }
     .bl-top, .ct { gap:32px; }
     .steps { grid-template-columns:1fr 1fr; }
     .why { grid-template-columns:1fr; }
   }
   @media (max-width:640px) {
     .hm-hero h1 { font-size:2.2rem; }
-    .is-tabbed .sel-tabs { display:grid; grid-template-columns:1fr 1fr; }
-    .sel-tabs button { padding:14px 12px; border-left-width:3px; border-right:1px solid var(--border); }
-    .sel-tabs strong { font-size:1rem; line-height:1.3; margin:0; }
-    .sel-tabs span { display:none; }
     .steps { grid-template-columns:1fr; }
     .bl-areas > div { grid-template-columns:1fr; gap:4px; }
     .svc-h { flex-wrap:wrap; }
