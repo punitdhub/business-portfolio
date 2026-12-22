@@ -54,5 +54,8 @@ export default defineConfig({
   redirects,
   integrations: [recruitmentArm, sitemap({ filter: (page) => !page.includes('/404') })],
   build: { inlineStylesheets: 'auto' },
+  // Keep fonts as files: inlined subsets bloat the render-blocking CSS, and as files
+  // the browser fetches only the ones a page needs.
+  vite: { build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) } },
   compressHTML: true,
 });

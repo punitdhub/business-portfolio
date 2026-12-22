@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { modes, areas } from '../data/consulting';
+import { site } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const jsonLd = areas.flatMap((a) => a.services.map((v) => ({
+  '@context': 'https://schema.org', '@type': 'Service',
+  name: v.name, serviceType: v.name, description: v.what, category: a.title,
+  url: `${site.url}/consulting/#${a.id}`,
+  provider: { '@id': `${site.url}/#org` },
+})));
 ---
 <BaseLayout
   title="Cybersecurity Consulting and Implementation | Fortium Group"
   description="Advisory, assessments and project-based implementation: vulnerability management, cloud security, AI security, EDR, SIEM, SOAR and incident readiness."
   path="/consulting"
+  jsonLd={jsonLd}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Consulting', path: '/consulting' }]}
 >
   <div class="f-w top">

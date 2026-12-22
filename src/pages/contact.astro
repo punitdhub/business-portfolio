@@ -6,7 +6,7 @@ import { site } from '../config';
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'ContactPage',
   url: 'https://www.fortiumgroup.co/contact/', name: 'Contact Fortium Group',
-  mainEntity: { '@type': 'Organization', name: 'Fortium Group', email: site.email, sameAs: site.linkedin },
+  mainEntity: { '@id': `${site.url}/#org` },
 };
 const next = [
   'We reply within two business days.',
@@ -15,8 +15,8 @@ const next = [
 ];
 ---
 <BaseLayout
-  title="Contact Fortium Group"
-  description="Tell Fortium Group what concerns you. We reply within two business days."
+  title="Contact Fortium Group | Book a Discovery Call"
+  description="Contact Fortium Group about cybersecurity or AI security consulting for your business in Canada or the US. We reply within two business days."
   path="/contact"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]}
   jsonLd={jsonLd}

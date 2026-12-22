@@ -1,7 +1,7 @@
 /* TEAM */
 Team: Punit Dwivedi
 Site: https://www.linkedin.com/company/fortium-group/
-Location: Worldwide (Remote-first)
+Location: Toronto, Canada
 
 /* THANKS */
 Security community

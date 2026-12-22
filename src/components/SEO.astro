@@ -1,6 +1,6 @@
 ---
 /**
- * SEO — per-page meta + JSON-LD. Outputs Speakable + Breadcrumb defaults.
+ * SEO — per-page meta + JSON-LD. Outputs Organization, WebSite, WebPage and Breadcrumb data.
  * Hidden enhancements only — zero aesthetic impact.
  */
 import { site } from '../config';
@@ -14,9 +14,12 @@ export interface Props {
   breadcrumbs?: { name: string; path: string }[];
   /** Set for articles and guides to emit og:type=article metadata. */
   article?: { publishedTime: Date; modifiedTime?: Date; tags?: string[] };
+  noindex?: boolean;
 }
-const { title, description, path = '/', jsonLd, keywords, breadcrumbs, article } = Astro.props;
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const { title, description, path = '/', jsonLd, keywords, breadcrumbs, article, noindex = false } = Astro.props;
+// Append the brand only while the title stays short enough to show in full in search results.
+const branded = `${title} | ${site.name}`;
+const fullTitle = title.includes(site.name) || branded.length > 60 ? title : branded;
 // site.url is the full origin (no base path); the site deploys to the root
 // of https://www.fortiumgroup.co. Pages are served as directories, so
 // canonical URLs end with '/' (matching the sitemap and avoiding the
@@ -25,7 +28,8 @@ const abs = (p: string) => `${site.url}${p === '/' ? '' : p.replace(/\/$/, '')}/
 const canonical = abs(path);
 const ogImage = `${site.url}/og.png`;
 
-const breadcrumbLd = breadcrumbs && breadcrumbs.length
+// A one-item trail (the home page) is not a breadcrumb, so it is left out.
+const breadcrumbLd = breadcrumbs && breadcrumbs.length > 1
   ? {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -38,21 +42,48 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
     }
   : null;
 
-// Speakable schema — surfaces our AEO answer blocks to voice assistants.
-const speakableLd = {
+// Who publishes the site, on every page so other nodes can point to it by @id.
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  legalName: '1000538650 Ontario Inc.',
+  url: `${site.url}/`,
+  email: site.email,
+  logo: `${site.url}/logo.png`,
+  image: ogImage,
+  description: site.description,
+  foundingDate: String(site.founded),
+  address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
+  areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Country', name: 'United States' }],
+  knowsAbout: ['Vulnerability management', 'Cloud security', 'Security operations', 'SOAR', 'Incident response', 'AI security'],
+  sameAs: [site.linkedin],
+};
+
+// Tells search engines which site name to show above results.
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: `${site.url}/`,
+  publisher: { '@id': `${site.url}/#org` },
+};
+
+const webPageLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   url: canonical,
   name: fullTitle,
   description,
-  speakable: {
-    '@type': 'SpeakableSpecification',
-    cssSelector: ['.answer-block h2', '.answer-block p', 'h1', '.hero-sub'],
-  },
+  isPartOf: { '@id': `${site.url}/#website` },
 };
 
-const ldArr = [
-  speakableLd,
+const ldArr = noindex ? [] : [
+  orgLd,
+  websiteLd,
+  webPageLd,
   ...(breadcrumbLd ? [breadcrumbLd] : []),
   ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
 ];
@@ -61,9 +92,9 @@ const ldArr = [
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
 {keywords && <meta name="keywords" content={keywords.join(', ')} />}
-<link rel="canonical" href={canonical} />
-<link rel="alternate" hreflang="en" href={canonical} />
-<link rel="alternate" hreflang="x-default" href={canonical} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{!noindex && <link rel="alternate" hreflang="en" href={canonical} />}
+{!noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
 
 <!-- Open Graph -->
 <meta property="og:title" content={fullTitle} />

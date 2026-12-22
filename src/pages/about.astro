@@ -2,11 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const jsonLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Fortium Group', url: `${site.url}/about/`, description: site.description };
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Fortium Group', url: `${site.url}/about/`, description: site.description },
+  {
+    '@context': 'https://schema.org', '@type': 'Person', '@id': `${site.url}/about/#punit-dwivedi`,
+    name: 'Punit Dwivedi', jobTitle: 'Managing Partner', image: `${site.url}/portrait.webp`, url: `${site.url}/about/`,
+    worksFor: { '@id': `${site.url}/#org` },
+    hasCredential: ['CISSP', 'CISM', 'CCSP'].map((c) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: c })),
+  },
+];
 ---
 <BaseLayout
-  title="About Fortium Group"
-  description="Fortium Group is a Toronto-based cybersecurity and AI security consulting firm, established in 2023."
+  title="About Fortium Group | Cybersecurity Consulting, Toronto"
+  description="Fortium Group is a Toronto-based cybersecurity and AI security consulting firm, established in 2023, serving businesses in Canada and the US."
   path="/about"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
   jsonLd={jsonLd}
@@ -27,7 +35,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: '
       <h2>Leadership</h2>
       <article class="person">
         <div class="side">
-          <img src={`${base}/portrait.webp`} alt="Punit Dwivedi" width="232" height="232" />
+          <img src={`${base}/portrait.webp`} alt="Punit Dwivedi" width="232" height="232" loading="lazy" decoding="async" />
           <p>Master of Technology, Information Security and Computer Forensics<br />CISSP · CISM · CCSP</p>
         </div>
         <div>

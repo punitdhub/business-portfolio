@@ -6,14 +6,6 @@ import { modes, areas } from '../data/consulting';
 import { site } from '../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const orgLd = {
-  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site.url}/#org`,
-  name: site.name, url: `${site.url}/`, email: site.email, logo: `${site.url}/logo.png`, image: `${site.url}/og.png`,
-  description: site.description,
-  knowsAbout: ['Vulnerability management', 'Cloud security', 'Security operations', 'SOAR', 'Incident response', 'AI security'],
-  sameAs: [site.linkedin],
-};
-
 const proof = [
   ['Business risk first', 'Priorities based on what a problem could cost you'],
   ['Customized for your business', 'Advice shaped around your team and requirements'],
@@ -64,7 +56,6 @@ const next = [
   path="/"
   keywords={['cybersecurity consulting', 'AI security consulting', 'vulnerability management', 'security assessment', 'Toronto']}
   breadcrumbs={[{ name: 'Home', path: '/' }]}
-  jsonLd={orgLd}
 >
   <section class="hm-hero">
     <div class="f-w hm-hero-in">

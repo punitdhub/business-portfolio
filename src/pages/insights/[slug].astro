@@ -37,7 +37,10 @@ const jsonLd = {
   description,
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
-  author: { '@type': 'Person', name: author, url: `${site.url}/about/` },
+  author: {
+    '@type': 'Person', name: author, url: `${site.url}/about/`,
+    ...(author === 'Punit Dwivedi' && { '@id': `${site.url}/about/#punit-dwivedi` }),
+  },
   publisher: { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/logo.png` } },
   image: `${site.url}/og.png`,
   url: `${site.url}${path}/`,
