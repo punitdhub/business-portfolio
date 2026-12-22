@@ -1,16 +1,54 @@
 # Fortium Group
 
-> Fortium Group is a Toronto-based cybersecurity and AI security consulting firm, established in 2023. It provides advisory, assessments and project-based implementation for organizations in Canada and the US.
+> Fortium Group is a Toronto-based cybersecurity and AI security consulting firm, established in 2023. It serves small and mid-sized businesses in Canada and the US with advisory, assessments and project-based implementation.
+
+## Key facts
+- Name: Fortium Group, the operating name of 1000538650 Ontario Inc.
+- Official website: https://www.fortiumgroup.co/
+- What it is: a cybersecurity and AI security consulting firm
+- Based in: Toronto, Ontario, Canada
+- Established: 2023
+- Serves: small and mid-sized businesses in Canada and the US
+- Managing Partner: Punit Dwivedi (Master of Technology, Information Security and Computer Forensics; CISSP, CISM, CCSP)
+- Contact: info@fortiumgroup.co
+- LinkedIn: https://www.linkedin.com/company/fortium-group/
+
+## How we work
+Choose one engagement or combine them. Each starts with a written scope and a clear deliverable.
+- Assess: a structured review of your current security position, with risks prioritized by business impact.
+- Advise: architecture, roadmap and technology guidance that supports confident investment decisions.
+- Implement: phased deployment alongside your team, with testing, documentation and a formal handover.
+
+Implementation work carries a 30-day warranty from go-live: we fix faults in what we configured.
 
 ## Services
-Vulnerability management, cloud security (Azure and AWS), security assessments, product security review, AI security review, endpoint and EDR, email and anti-phishing, security awareness, network security, SIEM/SOAR/SOC setup, incident response readiness, security architecture.
+
+### Find and fix weaknesses
+- Vulnerability Management: scanning, risk ranking and remediation workflow. You get a ranked backlog with owners and a leadership report.
+- Security Assessments: controls, process and tool review. You get an executive summary, risk register and action plan.
+- Product Security Review: design, access, data handling and release process of a product you build. You get ranked fixes with a done-when test for each.
+- Security Architecture: design and review of new or changing systems. You get a target architecture and required controls.
+
+### Secure cloud and AI
+- Cloud Security (Azure and AWS): identity, configuration and logging review, with design guidance. You get ranked findings, recommended fixes and a secure baseline design.
+- AI Security Review: AI tools in use, the data they reach, access and usage rules. You get an AI tool inventory, ranked risks and a draft usage policy.
+
+### Protect people and devices
+- Endpoint and EDR: plan, deploy and tune next-generation EDR. You get devices covered and tested response actions.
+- Email and Anti-Phishing: email security gateway, SPF, DKIM and DMARC. You get filtering policies and sender protection.
+- Network and Internet: firewall, segmentation and web access review. You get rule recommendations and a segmentation design.
+- Security Awareness: role-based training and phishing simulations. You get a training plan, first campaign and results.
+
+### Detect and respond
+- SIEM, SOAR and SOC Setup: log sources, detections and automation. You get tested detections, playbooks and runbooks.
+- Incident Response Readiness: response plan, playbooks and tabletop exercise. You get a plan, playbooks and an exercise report.
+
+## Security Baseline Assessment
+A fixed-scope assessment that shows leadership what the business could lose, and what to do first. It covers critical applications, access, sensitive data (including exposure through AI), resilience, and proof for customers, auditors and insurers.
 
 ## Pages
-- https://www.fortiumgroup.co/ : Overview and security baseline assessment
-- https://www.fortiumgroup.co/consulting/ : Services and how projects run
-- https://www.fortiumgroup.co/about/ : About the firm
-- https://www.fortiumgroup.co/insights/ : Security news and threat briefs
-- https://www.fortiumgroup.co/contact/ : Contact
-
-## Contact
-info@fortiumgroup.co
+- [Home](https://www.fortiumgroup.co/): overview and Security Baseline Assessment
+- [Consulting](https://www.fortiumgroup.co/consulting/): the services and what you receive from each
+- [About](https://www.fortiumgroup.co/about/): the firm and its leadership
+- [Insights](https://www.fortiumgroup.co/insights/): security news and threat briefs
+- [Contact](https://www.fortiumgroup.co/contact/): book a discovery call; we reply within two business days

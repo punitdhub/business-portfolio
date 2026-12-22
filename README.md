@@ -1,9 +1,8 @@
-# Fortium Group — Business Portfolio Website
+# Fortium Group website
 
-A premium, hyper-modern marketing site for **Fortium Group**, a direct-hire recruiting agency specializing in Cyber Security and AI Security talent placement.
+Website of **Fortium Group**, a Toronto-based cybersecurity and AI security consulting firm serving small and mid-sized businesses in Canada and the US.
 
-> **Tagline:** Gems, not just resumes.
-> **Founder:** Punit Dwivedi · 15+ years of Cyber Security domain experience.
+Live at **https://www.fortiumgroup.co**
 
 ---
 
@@ -20,48 +19,23 @@ A premium, hyper-modern marketing site for **Fortium Group**, a direct-hire recr
 
 ```
 src/
-├── components/
-│   ├── Logo.astro            # SVG shield + gem lockup, theme-aware
-│   ├── Header.astro          # Sticky nav with theme toggle
-│   ├── Footer.astro
-│   ├── ThemeToggle.astro     # Dark/light, persisted to localStorage
-│   ├── HeroOrb.astro         # Slow-rotating cryptographic sphere
-│   ├── InquiryForm.astro     # Formspree-ready static form
-│   ├── StatCounter.astro     # Matrix-glyph animated counter
-│   ├── ScrollReveal.astro    # Global IO-based reveal observer
-│   └── SEO.astro             # Per-page meta + JSON-LD
-├── layouts/
-│   └── BaseLayout.astro
-├── pages/
-│   ├── index.astro           # Homepage
-│   ├── about.astro
-│   ├── employers.astro
-│   ├── candidates.astro
-│   ├── contact.astro
-│   ├── salary-benchmark.astro # Free salary benchmark request form
-│   ├── privacy.astro / terms.astro
-│   ├── roles/                # /roles index + /roles/<slug> hiring guides
-│   ├── insights/             # /insights index + /insights/<slug> articles
-│   └── rss.xml.ts            # RSS feed of Insights
-├── content/insights/         # Insights articles (Markdown)
-├── data/                     # Editable site data (see below)
-└── styles/
-    └── global.css            # Design tokens, themes, components
+├── components/       # Header, footer, forms, SEO and Insights components
+├── layouts/          # BaseLayout.astro
+├── pages/            # home, consulting, about, contact, insights, privacy, terms, RSS
+├── content/insights/ # Articles (Markdown)
+├── data/             # Editable site data (services: consulting.ts)
+└── styles/           # global.css, site.css
+public/               # robots.txt, llms.txt, humans.txt, images
 ```
 
-## ✏️ Editing Content (no code changes needed)
+## ✏️ Editing Content
 
 | What | Where |
 | --- | --- |
-| Publish an article | Add a `.md` file to `src/content/insights/` (copy an existing one for the front-matter fields). Set `draft: true` to hide it. |
-| Add / edit a role hiring guide | `src/data/rolePages.ts` — salary ranges, sources, questions, FAQs |
-| Headline stats | `src/data/stats.ts` — only publish numbers you can substantiate |
-| Client logos | `src/data/clients.ts` — leave empty until you have permission |
-| Testimonials | `src/data/testimonials.ts` — section stays hidden while empty |
-| Open roles on /candidates | `src/data/mandates.ts`, then set `features.showMandates = true` in `src/config.ts` |
+| Services | `src/data/consulting.ts` (keep `public/llms.txt` in step) |
+| Publish an article | Add a `.md` file to `src/content/insights/`. Set `draft: true` to hide it. |
+| Site name, description, form, flags | `src/config.ts` |
 | Legal page settings | `legal` in `src/config.ts` |
-
-Links inside articles use root-relative paths (`/salary-benchmark/`, `/roles/...`); they resolve correctly on the live custom domain.
 
 ---
 
@@ -98,18 +72,9 @@ The repo's **Settings → Pages → Custom domain** stores `www.fortiumgroup.co`
 
 ---
 
-## 🔧 Remaining Items to Personalise
+## 🔧 Maintenance
 
-| Item | Where | What to do |
-|---|---|---|
-| Client logos | `src/data/clients.ts` | Add clients once you have written permission to name them. |
-| Testimonials | `src/data/testimonials.ts` | Add real quotes (section stays hidden while empty). |
-| Open roles | `src/data/mandates.ts` + `features.showMandates` | Add real anonymized roles, then switch the flag on. |
-| Outcome metrics | `src/data/stats.ts` | Add placement metrics only once you can substantiate them. |
-| Founder bio | `src/pages/about.astro` | Expand with specific experience, prior companies, certifications. |
-| `security.txt` expiry | `public/.well-known/security.txt` | Renew the `Expires` date before it lapses (at least yearly). |
-
-Contact email (`info@fortiumgroup.co`) and the Formspree form ID are already live in `src/config.ts`.
+Renew the `Expires` date in `public/.well-known/security.txt` before it lapses (at least yearly).
 
 ---
 
@@ -150,11 +115,9 @@ Type scale uses `clamp()` for fluid responsiveness. All motion respects `prefers
 
 ---
 
-## 🤖 SEO / AEO / GEO Architecture
+## 🤖 Search and AI answers
 
-- **SEO**: Semantic HTML5, fluid heading hierarchy, per-page meta + Open Graph, auto-generated `sitemap.xml` and `robots.txt`.
-- **AEO**: Definition-style "answer blocks" target Google snippets — e.g. *"What is a Most Placeable Candidate?"* and *"How does Fortium Group vet Cyber Security candidates?"*
-- **GEO**: Rich entity coverage (LLM Security, Zero Trust, AI Red Team, CISO placement, etc.) plus JSON-LD `Organization`, `Service`, and `FAQPage` schemas so generative search tools (Perplexity, ChatGPT Search, Gemini) cite Fortium as the authoritative source for Cyber/AI Security recruiting.
+Per-page metadata and JSON-LD, a generated sitemap, `public/robots.txt` (all crawlers allowed) and `public/llms.txt` (plain-text summary of the firm). Keep the description of the firm the same everywhere it appears.
 
 ---
 
