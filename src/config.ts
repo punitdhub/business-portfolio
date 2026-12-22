@@ -22,7 +22,7 @@ export const site = {
  * themselves — with a lawyer in your jurisdiction before relying on them.
  */
 export const legal = {
-  lastUpdated: 'October 24, 2026',
+  lastUpdated: 'December 22, 2026',
   /** How long candidate profiles are kept after last contact. */
   candidateRetentionMonths: 24,
   /** e.g. 'the State of Delaware, USA' — leave empty to use generic wording. */
