@@ -6,6 +6,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/global.css';
+import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
@@ -37,8 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="alternate" type="application/rss+xml" title="Fortium Group Insights" href={`${base}/rss.xml`} />
-    <meta name="theme-color" content="#16181E" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F8F9FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0B0C" />
 
     <!-- Security — CSP + Referrer Policy. GitHub Pages can't set HTTP headers,
          so only directives browsers honour in a <meta> CSP are listed here
@@ -69,18 +69,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       article={article}
     />
 
-    <!-- Theme bootstrap: prevent flash by setting attribute before paint -->
-    <script is:inline>
-      (function () {
-        // Lets CSS hide reveal-on-scroll content only when JS can reveal it.
-        document.documentElement.classList.add('js');
-        try {
-          const k = 'fortium-theme';
-          const t = localStorage.getItem(k) || 'dark';
-          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-        } catch (_) {}
-      })();
-    </script>
+    <!-- Lets CSS hide reveal-on-scroll content only when JS can reveal it. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a href="#main" class="visually-hidden">Skip to main content</a>

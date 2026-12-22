@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import ThemeToggle from './ThemeToggle.astro';
 import ScheduleButton from './ScheduleButton.astro';
 import { features } from '../config';
 
@@ -26,8 +25,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
       ))}
     </nav>
     <div class="header-actions">
-      <ThemeToggle />
-      <ScheduleButton label="Book Discovery" className="header-cta" />
+      <ScheduleButton label="Book a discovery call" className="header-cta" />
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -47,7 +45,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
           <li><a class="mobile-link" href={l.href} aria-current={current(l.href)}>{l.label}</a></li>
         ))}
       </ul>
-      <ScheduleButton label="Book Discovery" className="mobile-menu-cta" />
+      <ScheduleButton label="Book a discovery call" className="mobile-menu-cta" />
     </div>
   </nav>
 </header>
@@ -91,72 +89,6 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
     menu.addEventListener('focusout', function (e) {
       const to = e.relatedTarget;
       if (to && !menu.contains(to) && to !== btn) setOpen(false, false);
-    });
-  })();
-</script>
-
-<script is:inline>
-  /**
-   * Two pointer-driven micro-interactions:
-   *   1. Spotlight on .panel — radial light follows cursor across cards.
-   *   2. Magnetic buttons — primary buttons gently lean toward the cursor.
-   * Both throttled via rAF, gated on prefers-reduced-motion.
-   */
-  (function () {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    let rafQueued = false;
-    let lastE = null;
-
-    function onMove(e) {
-      lastE = e;
-      if (rafQueued) return;
-      rafQueued = true;
-      requestAnimationFrame(flush);
-    }
-
-    function flush() {
-      rafQueued = false;
-      const e = lastE;
-      if (!e) return;
-
-      // Spotlight: only the panel under the cursor needs updating.
-      const p = e.target && e.target.closest ? e.target.closest('.panel, .mandate, .timeline-step') : null;
-      if (p) {
-        const r = p.getBoundingClientRect();
-        p.style.setProperty('--px', (e.clientX - r.left) + 'px');
-        p.style.setProperty('--py', (e.clientY - r.top) + 'px');
-      }
-
-      // Magnetic effect on primary buttons within hover radius
-      const buttons = Array.from(document.querySelectorAll('.btn-primary, .btn-warm'));
-      const rects = buttons.map(function (b) { return b.getBoundingClientRect(); });
-      buttons.forEach(function (b, i) {
-        const r = rects[i];
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        const radius = Math.max(r.width, r.height) * 1.4;
-        if (dist < radius) {
-          const f = (1 - dist / radius) * 0.25;
-          b.style.setProperty('--mag-x', (dx * f) + 'px');
-          b.style.setProperty('--mag-y', (dy * f) + 'px');
-        } else {
-          b.style.setProperty('--mag-x', '0px');
-          b.style.setProperty('--mag-y', '0px');
-        }
-      });
-    }
-
-    document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerleave', function () {
-      document.querySelectorAll('.btn-primary, .btn-warm').forEach(function (b) {
-        b.style.setProperty('--mag-x', '0px');
-        b.style.setProperty('--mag-y', '0px');
-      });
     });
   })();
 </script>

@@ -1,44 +1,71 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ScheduleButton from '../components/ScheduleButton.astro';
-import { why } from '../data/consulting';
 import { site } from '../config';
-
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const jsonLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Fortium Group', url: `${site.url}/about/`, description: site.description };
 ---
 <BaseLayout
   title="About Fortium Group"
-  description="Fortium Group is a Toronto-based cybersecurity consulting firm, established in 2023."
+  description="Fortium Group is a Toronto-based cybersecurity and AI security consulting firm, established in 2023."
   path="/about"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
   jsonLd={jsonLd}
 >
-  <section class="hero hero-compact">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <p class="eyebrow" data-reveal>About Fortium</p>
-      <h1 data-reveal data-delay="1">Controls that <span class="accent">work after we leave.</span></h1>
-      <p class="hero-sub" data-reveal data-delay="2">A Toronto-based cybersecurity consulting firm, established in 2023. We help organizations assess their security, deploy the right controls and prepare for incidents.</p>
-    </div>
-  </section>
-
-  <section style="padding-top:1rem">
-    <div class="container">
-      <div class="grid grid-3">
-        {why.map((w) => (<article class="panel"><h3>{w.t}</h3><p>{w.d}</p></article>))}
+  <div class="f-w top">
+    <h1 class="f-h1">Controls that <span class="f-acc">work after we leave.</span></h1>
+    <p class="f-lead">A Toronto-based cybersecurity and AI security consulting firm, established in 2023, serving businesses in Canada and the US.</p>
+  </div>
+  <div class="f-w">
+    <section class="f-split row">
+      <h2>Why we do this</h2>
+      <div class="prose-ab">
+        <p>Some security decisions carry more weight than others: launching a product, moving to the cloud, adopting AI, or responding when something goes wrong.</p>
+        <p>Fortium was started to help businesses make the right choices when it matters most.</p>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <p class="eyebrow">Engagement leadership</p>
-      <article class="panel" style="padding:2rem">
-        <h3 style="margin-bottom:.25rem">Punit Dwivedi</h3>
-        <p class="muted text-mono" style="font-size:.78rem; text-transform:uppercase; letter-spacing:.16em">Managing Partner · CISSP · CISM · CCSP</p>
-        <p>Security engineering, security operations and cloud security background. Has led SOAR developer teams and security operations delivery.</p>
+    </section>
+    <section class="f-split row">
+      <h2>Leadership</h2>
+      <article class="person">
+        <div class="side">
+          <img src={`${base}/portrait.webp`} alt="Punit Dwivedi" width="232" height="232" />
+          <p><strong>Master’s degree in cybersecurity</strong><br />CISSP, CISM, CCSP</p>
+        </div>
+        <div>
+          <h3>Punit Dwivedi</h3>
+          <p class="role">Managing Partner</p>
+          <p class="big">Helping business leaders make security decisions with confidence.</p>
+          <p>Punit leads Fortium’s consulting practice. He brings more than a decade of experience in security operations, security automation and cloud security, and has led teams that turn security plans into day-to-day practice.</p>
+          <p>His focus is connecting technical risk to business priorities, so leadership knows what to act on first.</p>
+        </div>
       </article>
-      <p style="margin-top:2rem"><ScheduleButton label="Book a discovery call" /></p>
+    </section>
+    <section class="f-split row">
+      <h2>The wider team</h2>
+      <div class="prose-ab"><p>No one person covers every area of security. We bring in specialists as the work calls for them, and you know who will work on your environment before they start.</p></div>
+    </section>
+  </div>
+  <section class="f-sec f-cta cta-top">
+    <div class="f-w">
+      <h2 class="f-h2">Want to talk it through?</h2>
+      <p>Tell us the concern that brought you here.</p>
+      <a class="f-btn" href={`${base}/contact/`}>Book a discovery call</a>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .top { padding-block:clamp(44px,6vw,64px) 36px; }
+  .row { padding:48px 0; border-top:1px solid var(--border); }
+  .row > h2 { font-size:1.5rem; margin:0; }
+  .prose-ab p { font-size:1.2rem; line-height:1.65; max-width:700px; margin:0 0 14px; }
+  .person { display:grid; grid-template-columns:232px 1fr; gap:36px; background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--accent); padding:clamp(18px,3vw,30px); }
+  .side { text-align:center; }
+  .side img { width:100%; max-width:232px; height:auto; aspect-ratio:1; border-radius:50%; border:2px solid var(--accent); object-fit:cover; display:block; margin:4px auto 0; }
+  .side p { border-top:1px solid var(--border); padding-top:14px; margin-top:24px; font-size:.95rem; line-height:1.9; color:var(--text-muted); }
+  .side strong { color:var(--text); }
+  .person h3 { font-size:1.6rem; margin:0; }
+  .role { color:var(--accent); font-weight:650; margin:4px 0 16px; }
+  .big { font-size:1.3rem; font-weight:650; line-height:1.4; }
+  .cta-top { border-top:1px solid var(--border); }
+  @media (max-width:1000px) { .person { grid-template-columns:1fr; } }
+</style>

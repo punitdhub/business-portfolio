@@ -1,32 +1,32 @@
-// Wording from the approved consulting page copy (2026-12-08) and capability deck v11.
-export const ways = [
-  { name: 'Advise', what: 'Security architecture and tool selection.', get: 'A target design and a prioritized roadmap.' },
-  { name: 'Assess', what: 'Controls, cloud setup, vulnerabilities and response readiness.', get: 'Findings ranked by risk, with a fix for each.' },
-  { name: 'Implement', what: 'Project-based deployment with your team.', get: 'Tested controls, documentation and training.' },
+// Copy approved in the December 2026 design review.
+export const modes = [
+  { name: 'Assess', key: 'review and rank', what: 'A structured review of your current security position, with risks prioritized by business impact.' },
+  { name: 'Advise', key: 'design and guide', what: 'Architecture, roadmap and technology guidance that supports confident investment decisions.' },
+  { name: 'Implement', key: 'deploy and hand over', what: 'Phased deployment alongside your team, with testing, documentation and a formal handover.' },
 ];
 
-export const steps = [
-  { n: '01', t: 'Scope', d: 'Written scope, deliverables and price.' },
-  { n: '02', t: 'Plan', d: 'Phases and a timeline sized to your environment.' },
-  { n: '03', t: 'Deploy', d: 'Pilot first, then agreed waves.' },
-  { n: '04', t: 'Hand over', d: 'Training, documentation, runbooks and next steps.' },
-];
+const A = 'Assess', D = 'Advise', I = 'Implement';
+const s = (name: string, tags: string[], what: string, get: string) => ({ name, tags, what, get });
 
-export const why = [
-  { t: 'The right experts', d: 'We bring in experts from across cybersecurity as the work needs them.' },
-  { t: 'Vendor-neutral', d: 'Bring your own tools and we deploy and tune them, or we help you choose.' },
-  { t: 'Clear from the start', d: 'Scope and deliverables agreed before work begins.' },
-];
-
-export const services = [
-  ['Vulnerability management', 'Scanning, risk ranking, remediation workflow', 'Scan schedule, ranked backlog with owners, leadership report'],
-  ['Cloud security (Azure and AWS)', 'Identity, configuration and logging review and fixes', 'Ranked findings, agreed fixes, secure baseline'],
-  ['Security assessments', 'Controls, process and tool review', 'Executive summary, risk register, action plan'],
-  ['Endpoint and EDR', 'Plan, deploy and tune next-generation EDR', 'Agreed devices covered, tested response actions, admin guide'],
-  ['Email and anti-phishing', 'Email security gateway, SPF, DKIM and DMARC', 'Filtering policies, sender protection, handover guide'],
-  ['Security awareness', 'Role-based training and phishing simulations', 'Training plan, first campaign, results report'],
-  ['Network and internet', 'Firewall and segmentation review, secure web access', 'Rule recommendations, segmentation design, web policies'],
-  ['SIEM, SOAR and SOC setup', 'Log sources, detections, automation', 'Tested detections and playbooks, analyst runbooks'],
-  ['Incident response readiness', 'Response plan, playbooks, tabletop exercise', 'Plan, playbooks, exercise report'],
-  ['Security architecture', 'Design and review of new or changing systems', 'Target architecture, required controls'],
+export const areas = [
+  { id: 'weaknesses', title: 'Find and fix weaknesses', line: 'Know what is exposed and what to fix first.', services: [
+    s('Vulnerability management', [A, I], 'Scanning, risk ranking, remediation workflow', 'Ranked backlog with owners, leadership report'),
+    s('Security assessments', [A], 'Controls, process and tool review', 'Executive summary, risk register, action plan'),
+    s('Product security review', [A, D], 'Design, access, data handling and release process of a product you build', 'Ranked fixes with a done-when test for each'),
+    s('Security architecture', [D], 'Design and review of new or changing systems', 'Target architecture, required controls'),
+  ] },
+  { id: 'cloud-ai', title: 'Secure cloud and AI', line: 'Use cloud and AI tools without losing control of data.', services: [
+    s('Cloud security (Azure and AWS)', [A, D], 'Identity, configuration and logging review, with design guidance', 'Ranked findings, recommended fixes, secure baseline design'),
+    s('AI security review', [A, D], 'AI tools in use, the data they reach, access and usage rules', 'AI tool inventory, ranked risks, draft usage policy'),
+  ] },
+  { id: 'people-devices', title: 'Protect people and devices', line: 'Close the everyday ways attackers get in.', services: [
+    s('Endpoint and EDR', [I], 'Plan, deploy and tune next-generation EDR', 'Devices covered, tested response actions'),
+    s('Email and anti-phishing', [I], 'Email security gateway, SPF, DKIM and DMARC', 'Filtering policies, sender protection'),
+    s('Network and internet', [A, D], 'Firewall, segmentation and web access review', 'Rule recommendations, segmentation design'),
+    s('Security awareness', [I], 'Role-based training and phishing simulations', 'Training plan, first campaign, results'),
+  ] },
+  { id: 'detect-respond', title: 'Detect and respond', line: 'Notice trouble early and know what to do.', services: [
+    s('SIEM, SOAR and SOC setup', [I], 'Log sources, detections, automation', 'Tested detections, playbooks, runbooks'),
+    s('Incident response readiness', [D, I], 'Response plan, playbooks, tabletop exercise', 'Plan, playbooks, exercise report'),
+  ] },
 ];

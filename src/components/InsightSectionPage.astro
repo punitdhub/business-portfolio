@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InsightCards from './InsightCards.astro';
+import InsightList from './InsightList.astro';
 import InsightNav from './InsightNav.astro';
 import type { Insight } from '../data/insights';
 import { site } from '../config';
@@ -16,9 +16,8 @@ export interface Props {
   cta: string;
   empty: string;
 }
-const { posts, name, path, title, description, keywords, intro, cta, empty } = Astro.props;
+const { posts, name, path, title, description, keywords, intro, empty } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const [first, ...rest] = name.split(' ');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -42,23 +41,19 @@ const jsonLd = {
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name, path }]}
   jsonLd={jsonLd}
 >
-  <section class="hero hero-compact">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <p class="eyebrow" data-reveal><a href={`${base}/insights/`}>Insights</a> / {name}</p>
-      <h1 data-reveal data-delay="1">{first} <span class="accent">{rest.join(' ')}.</span></h1>
-      <p class="hero-sub" data-reveal data-delay="2">{intro}</p>
-      <p class="dim text-mono caption" data-reveal data-delay="3"><a href={site.linkedin} target="_blank" rel="noopener noreferrer">Follow Fortium on LinkedIn for new articles →</a></p>
-    </div>
-  </section>
-
-  <section style="padding-top:1rem">
-    <div class="container">
-      <InsightNav current={path} />
-      {posts.length === 0 && (
-        <p class="lead">{empty} <a href={site.linkedin} target="_blank" rel="noopener noreferrer">Follow Fortium on LinkedIn</a> to hear when they're published.</p>
-      )}
-      <InsightCards posts={posts} cta={cta} />
-    </div>
-  </section>
+  <div class="f-w top">
+    <h1 class="f-h1">{name}</h1>
+    <p class="f-lead">{intro}</p>
+    <div style="margin-top:34px"><InsightNav current={path} /></div>
+  </div>
+  <div class="f-w" style="padding-bottom:24px">
+    {posts.length === 0 && (
+      <p class="f-lead">{empty} <a href={site.linkedin} target="_blank" rel="noopener noreferrer">Follow Fortium on LinkedIn</a> to hear when they're published.</p>
+    )}
+    <InsightList posts={posts} />
+  </div>
 </BaseLayout>
+
+<style>
+  .top { padding-block:clamp(44px,6vw,64px) 36px; }
+</style>

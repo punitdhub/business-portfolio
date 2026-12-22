@@ -1,83 +1,93 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ScheduleButton from '../components/ScheduleButton.astro';
-import { ways, steps, why, services } from '../data/consulting';
+import { modes, areas } from '../data/consulting';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <BaseLayout
   title="Cybersecurity Consulting and Implementation | Fortium Group"
-  description="Advisory, assessments and project-based implementation: vulnerability management, cloud security, EDR, SIEM, SOAR and incident readiness."
+  description="Advisory, assessments and project-based implementation: vulnerability management, cloud security, AI security, EDR, SIEM, SOAR and incident readiness."
   path="/consulting"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Consulting', path: '/consulting' }]}
 >
-  <section class="hero hero-compact">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <p class="eyebrow" data-reveal>Build the Fort</p>
-      <h1 data-reveal data-delay="1">From security gaps to <span class="accent">working controls.</span></h1>
-      <p class="hero-sub" data-reveal data-delay="2">We assess your security, deploy the controls and hand them over working.</p>
-      <ScheduleButton label="Book a discovery call" />
-    </div>
-  </section>
+  <div class="f-w top">
+    <h1 class="f-h1">Our consulting services</h1>
+    <p class="f-lead">Twelve services in four areas. For each one, see what we do, what you receive and how we can engage.</p>
+    <p class="key">{modes.map((m) => <span><strong>{m.name}</strong> {m.key}</span>)}</p>
+  </div>
 
-  <section style="padding-top:3.5rem">
-    <div class="container">
-      <p class="eyebrow">What we do</p>
-      <div class="grid grid-3" style="margin-top:1rem">
-        {ways.map((w) => (<article class="panel"><h3>{w.name}</h3><p>{w.what}</p><p class="muted">You get: {w.get}</p></article>))}
-      </div>
-    </div>
-  </section>
+  <nav class="pin" aria-label="Service areas">
+    <div class="f-w">{areas.map((a, i) => <a href={`#${a.id}`} aria-current={i === 0 ? 'true' : undefined}>{a.title}</a>)}</div>
+  </nav>
 
-  <section id="services">
-    <div class="container">
-      <p class="eyebrow">Services</p>
-      <table class="services">
-        <thead><tr><th>Service</th><th>What we do</th><th>What you get</th></tr></thead>
-        <tbody>
-          {services.map(([s, d, g]) => (<tr><th scope="row">{s}</th><td data-label="What we do">{d}</td><td data-label="What you get">{g}</td></tr>))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <div class="f-w">
+    {areas.map((a) => (
+      <section class="area" id={a.id}>
+        <div><h2>{a.title}</h2><p class="f-mut">{a.line}</p></div>
+        <div>
+          {a.services.map((v) => (
+            <div class="svc">
+              <div class="svc-h"><h3>{v.name}</h3><span class="tag">{v.tags.join(' · ')}</span></div>
+              <p class="f-mut">{v.what}</p>
+              <p class="svc-get"><strong>You get</strong> {v.get}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 
-  <section class="section-tight">
-    <div class="container">
-      <p class="eyebrow">How every project runs</p>
-      <div class="timeline" style="margin-top:1.5rem">
-        {steps.map((p) => (<div class="timeline-step"><span class="step-num">STEP {p.n}</span><h3>{p.t}</h3><p>{p.d}</p></div>))}
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <p class="eyebrow">Why Fortium</p>
-      <h2>Built around your problem</h2>
-      <div class="grid grid-3" style="margin-top:2rem">
-        {why.map((w) => (<article class="panel"><h3>{w.t}</h3><p>{w.d}</p></article>))}
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container" style="text-align:center">
-      <h2>Tell us your priorities.</h2>
-      <p class="lead" style="margin-inline:auto">We will propose a first project with clear scope and deliverables.</p>
-      <p style="margin-top:1.5rem"><ScheduleButton label="Book a discovery call" /></p>
+  <section class="f-sec f-cta">
+    <div class="f-w">
+      <h2 class="f-h2">Not sure which one you need?</h2>
+      <p>Tell us the concern, or start with a security baseline assessment.</p>
+      <a class="f-btn" href={`${base}/contact/`}>Book a discovery call</a>
     </div>
   </section>
 </BaseLayout>
 
+<script is:inline>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.pin a'));
+    var bar = document.querySelector('.pin .f-w');
+    var header = document.querySelector('.site-header');
+    var pin = document.querySelector('.pin');
+    var last;
+    function update() {
+      var h = header ? header.offsetHeight : 0;
+      document.documentElement.style.setProperty('--head-h', h + 'px');
+      var line = h + pin.offsetHeight + 40, cur = links[0];
+      links.forEach(function (a) {
+        if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= line) cur = a;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = links[links.length - 1];
+      if (cur === last) return;
+      last = cur;
+      links.forEach(function (a) { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      bar.scrollLeft = cur.offsetLeft - 20;
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  })();
+</script>
+
 <style>
-  .services { width:100%; border-collapse:collapse; margin-top:1rem; }
-  .services th, .services td { text-align:left; vertical-align:top; padding:1rem; border-bottom:1px solid var(--border); }
-  .services thead th { font-family:var(--font-mono); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); }
-  .services tbody th { font-weight:600; color:var(--text); width:28%; }
-  @media (max-width:720px) {
-    .services thead { display:none; }
-    .services tr, .services th, .services td { display:block; width:auto !important; }
-    .services tr { border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); margin-bottom:.9rem; padding:.5rem; }
-    .services th, .services td { border:0; padding:.45rem .6rem; }
-    .services td::before { content:attr(data-label); display:block; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
-  }
+  .top { padding-block:clamp(44px,6vw,64px) 36px; }
+  .key { margin:26px 0 0; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:8px 28px; }
+  .key strong { color:var(--accent); }
+  .pin { position:sticky; top:var(--head-h,68px); z-index:20; background:var(--surface); border-block:1px solid var(--border); }
+  .pin .f-w { display:flex; gap:10px; padding-block:14px; overflow-x:auto; position:relative; }
+  .pin a { flex:none; white-space:nowrap; padding:9px 16px; border-radius:20px; border:1px solid var(--border-strong); color:var(--text); font-weight:650; font-size:.95rem; text-decoration:none; }
+  .pin a[aria-current] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .area { display:grid; grid-template-columns:300px 1fr; gap:40px; padding:44px 0 20px; border-bottom:1px solid var(--border); scroll-margin-top:136px; }
+  .area h2 { font-size:1.75rem; line-height:1.2; margin:0 0 10px; }
+  .svc { padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid var(--border); }
+  .svc:last-child { border:0; margin:0; }
+  .svc-h { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:6px; }
+  .svc h3 { font-size:1.3rem; margin:0; }
+  .svc p { margin:0; }
+  .svc .svc-get { font-size:.95rem; margin-top:8px; }
+  .svc-get strong { color:var(--accent); }
+  .tag { flex:none; font-size:.875rem; font-weight:600; border:1px solid var(--accent); color:var(--accent); border-radius:20px; padding:5px 13px; }
+  @media (max-width:820px) { .area { grid-template-columns:1fr; gap:20px; } .svc-h { flex-wrap:wrap; } }
 </style>

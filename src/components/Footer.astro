@@ -1,27 +1,28 @@
 ---
 import Logo from './Logo.astro';
-import ScheduleButton from './ScheduleButton.astro';
 import { site, features } from '../config';
+import { areas } from '../data/consulting';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
+<footer class="ft">
+  <div class="f-w">
+    <div class="ft-grid">
       <div>
-        <Logo height={28} />
-        <p class="muted" style="margin-top:1rem; max-width:36ch; font-size:0.92rem;">
-          Cybersecurity and AI security consulting. <span class="gradient-text">From security gaps to working controls.</span>
-        </p>
-        <div style="margin-top:1.25rem">
-          <ScheduleButton variant="ghost" />
-        </div>
+        <Logo height={30} />
+        <p class="f-mut ft-d">Cybersecurity and AI security consulting for small and mid-sized businesses in Canada and the US.</p>
+        <a class="f-btn" href={`${base}/contact/`}>Book a discovery call</a>
       </div>
       <div>
-        <h4>Sitemap</h4>
+        <h2>Services</h2>
         <ul>
-          <li><a href={`${base}/`}>Home</a></li>
-          <li><a href={`${base}/consulting/`}>Consulting</a></li>
+          {areas.map((a) => <li><a href={`${base}/consulting/#${a.id}`}>{a.title}</a></li>)}
+          <li><a href={`${base}/#baseline`}>Security baseline assessment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
           {features.recruitment && <li><a href={`${base}/recruitment/`}>Recruitment</a></li>}
           <li><a href={`${base}/about/`}>About</a></li>
           <li><a href={`${base}/insights/`}>Insights</a></li>
@@ -29,29 +30,31 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href={`${base}/consulting/#services`}>Vulnerability management</a></li>
-          <li><a href={`${base}/consulting/#services`}>Cloud security</a></li>
-          <li><a href={`${base}/consulting/#services`}>SIEM, SOAR and SOC setup</a></li>
-          <li><a href={`${base}/consulting/#services`}>Security assessments</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Connect</h4>
+        <h2>Get in touch</h2>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
-          <li><a href={`${base}/contact/`}>Book Discovery →</a></li>
+          <li class="f-mut">Replies within two business days</li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© {year} {site.name}. All rights reserved. · <a href={`${base}/privacy/`}>Privacy</a> · <a href={`${base}/terms/`}>Terms</a></span>
-      <span class="live-status">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Reply within 1 business day</span>
-      </span>
+    <div class="ft-bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span><a href={`${base}/privacy/`}>Privacy</a> · <a href={`${base}/terms/`}>Terms</a></span>
     </div>
   </div>
 </footer>
+
+<style>
+  .ft { padding-top:56px; }
+  .ft-grid { display:grid; grid-template-columns:1.4fr 1.2fr .7fr 1.3fr; gap:36px; padding-bottom:48px; }
+  .ft h2 { font-size:1.125rem; margin:0 0 14px; font-family:inherit; }
+  .ft ul { list-style:none; margin:0; padding:0; }
+  .ft li { line-height:1.5; margin-bottom:14px; font-size:1rem; overflow-wrap:anywhere; }
+  .ft li a { color:var(--text); opacity:.86; }
+  .ft-d { max-width:30ch; margin:16px 0 22px; line-height:1.6; }
+  .ft-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; border-top:1px solid var(--border); padding:22px 0 28px; font-size:.95rem; color:var(--text-muted); }
+  .ft-bottom a { color:var(--text-muted); }
+  @media (max-width:900px) { .ft-grid { grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px) { .ft-grid { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,35 @@
+---
+import { formatDate, readingTime, kindLabel, type Insight } from '../data/insights';
+export interface Props { posts: Insight[]; heading?: 'h2' | 'h3'; }
+const { posts, heading = 'h2' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const H = heading;
+---
+<div class="il">
+  {posts.map((p) => (
+    <article>
+      <div>
+        <p class="kind">{kindLabel[p.data.kind]}</p>
+        <p class="date">{formatDate(p.data.pubDate)} · {readingTime(p)}</p>
+        {!p.data.confirmed && <span class="badge badge-amber">Unconfirmed</span>}
+      </div>
+      <div>
+        <H><a href={`${base}/insights/${p.id}/`}>{p.data.title.replace(/^(insight|threat brief):\s*/i, '')}</a></H>
+        <p class="f-mut">{p.data.description}</p>
+        <a class="read" href={`${base}/insights/${p.id}/`} tabindex="-1" aria-hidden="true">{p.data.kind === 'threat-brief' ? 'Read the full brief' : 'Read the full article'} →</a>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  article { display:grid; grid-template-columns:250px 1fr; gap:40px; padding:40px 0; border-top:1px solid var(--border); }
+  p { margin:0; }
+  .kind { color:var(--accent); font-weight:700; margin-bottom:6px; }
+  .date { color:var(--text-muted); font-size:.95rem; }
+  h2, h3 { font-size:1.7rem; line-height:1.3; margin:0 0 12px; max-width:720px; font-family:inherit; }
+  h2 a, h3 a { color:var(--text); text-decoration:none; }
+  .f-mut { font-size:1.125rem; line-height:1.6; max-width:720px; margin-bottom:16px; }
+  .read { font-weight:700; }
+  @media (max-width:760px) { article { grid-template-columns:1fr; gap:14px; padding:28px 0; } h2, h3 { font-size:1.35rem; } }
+</style>

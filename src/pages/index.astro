@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Gate from '../components/consulting/Gate.astro';
+import HeroOrb from '../components/HeroOrb.astro';
 import InquiryForm from '../components/InquiryForm.astro';
-import { ways, steps, why } from '../data/consulting';
-import { site, features } from '../config';
+import { modes, areas } from '../data/consulting';
+import { site } from '../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const orgLd = {
@@ -13,8 +13,50 @@ const orgLd = {
   knowsAbout: ['Vulnerability management', 'Cloud security', 'Security operations', 'SOAR', 'Incident response', 'AI security'],
   sameAs: [site.linkedin],
 };
-const gaps = ['Security products only partly deployed or tuned', 'No clear view of which weaknesses matter most', 'Response depends on a few people and memory', 'Leaders and auditors get little evidence'];
-const fixed = ['Agreed coverage, configured and tested', 'Fixes ranked by business impact, with owners', 'Written playbooks the team has rehearsed', 'Clear reporting on risk and progress'];
+
+const proof = [
+  ['Business risk first', 'Priorities based on what a problem could cost you'],
+  ['Customized for your business', 'Advice shaped around your team and budget'],
+  ['Certified leadership', 'Recognized credentials in security, management and cloud'],
+];
+const questions = [
+  ['Can an attacker reach the systems our business runs on?', 'We assess the routes into your critical applications and show what to close first', 'Security assessments · Vulnerability management · Security architecture · Network and internet'],
+  ['Is the product we sell safe to put in our customers’ hands?', 'We review its design, access, data handling and release process, and rank what to fix', 'Product security review'],
+  ['If we are hit tomorrow, can we keep operating?', 'We set up early detection and rehearse the response with your team', 'Incident response readiness · SIEM, SOAR and SOC setup'],
+  ['Are we moving to cloud faster than we are securing it?', 'We design controls into the move and show which existing gaps to fix', 'Cloud security · Security architecture'],
+  ['Is AI putting our sensitive data at risk?', 'We show where AI is in use, what data it reaches and what rules it needs', 'AI security review'],
+  ['Could one stolen login or phishing email become a breach?', 'We tighten email and device defenses and prepare your staff', 'Email and anti-phishing · Endpoint and EDR · Security awareness'],
+  ['Can we show our board and insurer that our controls work?', 'We test the controls, rank the risks and give you evidence you can stand behind', 'Security assessments'],
+];
+const baseline = [
+  ['Critical applications', 'What an attack on them would cost the business'],
+  ['Access', 'Who can reach them, and how much they can do'],
+  ['Sensitive data', 'Where it sits and how it could leak, including through AI'],
+  ['Resilience', 'How long you could be down, and whether you can recover'],
+  ['Proof', 'What you can show customers, auditors and insurers'],
+];
+const sample = [
+  ['An attack on the ordering system would stop sales', 'P1', 'Limit and monitor administrator access', 'Every administrator is named and alerts are tested'],
+  ['Recovery of the finance system has never been tested', 'P1', 'Run a restore and set a recovery target', 'A restore meets the agreed time'],
+  ['Staff can paste sensitive files into public AI tools', 'P2', 'Approve tools and set usage rules', 'Rules are published and checked'],
+];
+const steps = [
+  ['1', 'Agree', 'We agree the business concern, the scope and the deliverables in writing.', 'Your decision', 'Whether to go ahead'],
+  ['2', 'Understand', 'We learn how your business works, what matters most and what is already in place.', 'You get', 'A plan with phases and a timeline'],
+  ['3', 'Deliver', 'We assess, advise or implement, and keep your leadership informed as we go.', 'You get', 'Ranked risks, a roadmap, or working controls'],
+  ['4', 'Hand over', 'We walk leadership through the results and give your team the detail.', 'You keep', 'Documentation and clear next steps'],
+];
+const why = [
+  ['Advice you can trust', 'We work with any vendor. If we would earn a fee on a product we recommend, we tell you before you decide.'],
+  ['The right expertise for the job', 'We bring in specialists as the work needs them, and you know who will work on your environment before they start.'],
+  ['Results you can check', 'Every recommendation comes with a priority and a clear test for when it is done.'],
+  ['Your team keeps the knowledge', 'We document what we do and hand it over, so you are not dependent on us.'],
+];
+const next = [
+  'We reply within two business days.',
+  'We hold a short discovery call to understand the concern.',
+  'If we can help, you get a written scope and clear deliverables.',
+];
 ---
 <BaseLayout
   title="Fortium Group — Cybersecurity and AI Security Consulting"
@@ -24,102 +66,270 @@ const fixed = ['Agreed coverage, configured and tested', 'Fixes ranked by busine
   breadcrumbs={[{ name: 'Home', path: '/' }]}
   jsonLd={orgLd}
 >
-  <section class="gate-hero">
-    <div class="gate-head">
-      <p class="eyebrow">Cybersecurity and AI security consulting</p>
-      <h1>From security gaps to <span class="accent">working controls.</span></h1>
-    </div>
-    <div class="gate-row">
-      <Gate href={`${base}/consulting/`} name="Build the Fort" line="We help you secure what you run." />
-      {features.recruitment && <Gate id="gate-2" href={`${base}/recruitment/`} name="Hold the Fort" line="We help you hire the people who keep it secure." />}
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <p class="eyebrow" data-reveal>Where we help</p>
-      <h2 data-reveal data-delay="1">From exposed to defensible</h2>
-      <div class="grid grid-2" style="margin-top:2rem">
-        <article class="panel" data-reveal><h3>Common gaps</h3><ul>{gaps.map((g) => <li>{g}</li>)}</ul></article>
-        <article class="panel panel-accent" data-reveal data-delay="1"><h3>Where you get to</h3><ul>{fixed.map((g) => <li>{g}</li>)}</ul></article>
+  <section class="hm-hero">
+    <div class="f-w hm-hero-in">
+      <div class="hm-orb"><HeroOrb /></div>
+      <p class="hm-kick">Buying security tools is not the same as being secure.</p>
+      <h1>From security gaps to <span class="f-acc">working controls.</span></h1>
+      <p class="f-lead hm-lead">Cybersecurity and AI security consulting for small and mid-sized businesses in Canada and the US. We assess your risks, advise on what to do first and implement the fixes with your team.</p>
+      <div class="hm-btns">
+        <a class="f-btn" href={`${base}/contact/`}>Book a discovery call</a>
+        <a class="f-btn f-btn2" href="#baseline">See the baseline assessment</a>
       </div>
     </div>
   </section>
-
-  <section class="section-tight">
-    <div class="container">
-      <article class="panel panel-accent" data-reveal style="padding:2.25rem">
-        <p class="eyebrow">Start here</p>
-        <h2>Security baseline assessment</h2>
-        <div class="grid grid-3" style="margin-top:1.5rem">
-          <div><h3>We review</h3><p>Identity and cloud settings; endpoint, email and network controls; vulnerabilities, backups and incident readiness.</p></div>
-          <div><h3>You get</h3><p>A short summary for leadership, risks ranked with a fix for each, and gaps mapped to ISO 27001, SOC 2 or your insurer’s questions.</p></div>
-          <div><h3>Terms</h3><p>Fixed scope and price agreed in writing. No obligation to buy more.</p></div>
-        </div>
-        <p style="margin:1.5rem 0 0"><a class="btn btn-primary" href="#contact">Ask about an assessment <span class="btn-arrow">→</span></a></p>
-      </article>
+  <div class="hm-proof">
+    <div class="f-w hm-proof-in">
+      {proof.map(([t, d]) => <div><strong>{t}</strong><span>{d}</span></div>)}
     </div>
-  </section>
+  </div>
 
-  <section>
-    <div class="container">
-      <p class="eyebrow" data-reveal>Three ways to work with us</p>
-      <div class="grid grid-3" style="margin-top:1.5rem">
-        {ways.map((w, i) => (
-          <article class="panel" data-reveal data-delay={i + 1}><h3>{w.name}</h3><p>{w.what}</p><p class="muted">You get: {w.get}</p></article>
+  <section class="f-sec">
+    <div class="f-w">
+      <h2 class="f-h2" style="margin-bottom:32px">Questions leadership has to answer</h2>
+      <div class="q-head" aria-hidden="true"><span></span><span>The question</span><span>How we help you answer it</span></div>
+      <ol class="q-list">
+        {questions.map(([q, a, t], i) => (
+          <li><span class="q-n">0{i + 1}</span><h3>{q}</h3><div class="q-a"><p>{a}</p><p class="q-t">{t}</p></div></li>
         ))}
-      </div>
-      <p style="margin-top:1.25rem"><a class="text-accent" href={`${base}/consulting/`}>See all services →</a></p>
+      </ol>
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <p class="eyebrow" data-reveal>How a project runs</p>
-      <div class="timeline" style="margin-top:1.5rem">
-        {steps.map((p, i) => (
-          <div class="timeline-step" data-reveal data-delay={i + 1}><span class="step-num">STEP {p.n}</span><h3>{p.t}</h3><p>{p.d}</p></div>
-        ))}
+  <section class="f-sec" id="services">
+    <div class="f-w">
+      <h2 class="f-h2">What we help with</h2>
+      <p class="f-lead" style="max-width:none">How we work with you: choose one engagement or combine them. Each starts with a written scope and a clear deliverable.</p>
+      <div class="modes">
+        {modes.map((m) => <div><h3>{m.name}</h3><p>{m.what}</p></div>)}
       </div>
-      <p class="muted" style="margin-top:1.25rem">30-day warranty from go-live: we fix faults in what we configured.</p>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="container">
-      <p class="eyebrow" data-reveal>Why Fortium</p>
-      <h2 data-reveal data-delay="1">Built around your problem</h2>
-      <div class="grid grid-3" style="margin-top:2rem">
-        {why.map((w, i) => (<article class="panel" data-reveal data-delay={i + 1}><h3>{w.t}</h3><p>{w.d}</p></article>))}
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="split">
-        <div data-reveal>
-          <p class="eyebrow">Start the conversation</p>
-          <h2>Tell us your priorities.</h2>
-          <p class="lead">We will propose a first project with clear scope and deliverables.</p>
+      <div class="sel" data-selector>
+        <div class="sel-tabs" role="tablist" aria-label="Service areas">
+          {areas.map((a, i) => (
+            <button type="button" role="tab" id={`tab-${a.id}`} aria-controls={`panel-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <strong>{a.title}</strong><span>{a.line}</span>
+            </button>
+          ))}
         </div>
-        <div class="panel panel-accent" data-reveal data-delay="1"><InquiryForm audience="consulting" /></div>
+        <div class="sel-body">
+          {areas.map((a) => (
+            <div role="tabpanel" id={`panel-${a.id}`} aria-labelledby={`tab-${a.id}`} class="sel-panel">
+              <h3 class="sel-title">{a.title}</h3>
+              {a.services.map((v) => (
+                <div class="svc">
+                  <div class="svc-h"><h4>{v.name}</h4><span class="tag">{v.tags.join(' · ')}</span></div>
+                  <p class="f-mut">{v.what}</p>
+                  <p class="svc-get"><strong>You get</strong> {v.get}</p>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="f-sec" id="baseline">
+    <div class="f-w">
+      <div class="bl-top">
+        <div>
+          <h2 class="f-h2">Where do we stand? Start with a security baseline.</h2>
+          <p class="f-lead" style="margin-bottom:28px">A fixed-scope assessment that shows leadership what the business could lose, and what to do first.</p>
+          <a class="f-btn" href="#contact">Ask about an assessment</a>
+          <p class="f-mut" style="margin-top:16px">Scope and price agreed in writing.<br />No obligation to buy more.</p>
+        </div>
+        <dl class="bl-areas">
+          {baseline.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      </div>
+      <div class="doc">
+        <h3 class="f-h3">A glimpse of what lands on your desk</h3>
+        <p>Take it to your board, or hand it to your engineers to fix.</p>
+        <p class="doc-tag">Illustrative example, not a real client</p>
+        <table>
+          <thead><tr><th>Business risk</th><th>Priority</th><th>What to do</th><th>Done when</th></tr></thead>
+          <tbody>
+            {sample.map(([r, p, d, w]) => (<tr><td data-l="Business risk"><strong>{r}</strong></td><td data-l="Priority" class="doc-p">{p}</td><td data-l="What to do">{d}</td><td data-l="Done when" class="f-mut">{w}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+      <div class="next-step">
+        <h3>The assessment is only the first step</h3>
+        <p class="f-mut">It shows where you stand. From there, we can advise, implement or look deeper, using any of the services above.</p>
+        <a href="#services">See all services ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="f-sec">
+    <div class="f-w">
+      <h2 class="f-h2">How an engagement runs</h2>
+      <p class="f-lead" style="margin-bottom:40px">You know what happens next, what you decide and what you receive.</p>
+      <ol class="steps">
+        {steps.map(([n, t, d, k, v]) => (
+          <li><span class="st-n">{n}</span><h3>{t}</h3><p class="st-d">{d}</p><div class="st-o"><strong>{k}</strong><span>{v}</span></div></li>
+        ))}
+      </ol>
+      <p class="warranty"><strong>Implementation work carries a 30-day warranty</strong> from go-live: we fix faults in what we configured.</p>
+    </div>
+  </section>
+
+  <section class="f-sec">
+    <div class="f-w">
+      <h2 class="f-h2">Why Fortium</h2>
+      <p class="f-lead" style="margin-bottom:40px">Commitments you can hold us to.</p>
+      <div class="why">
+        {why.map(([t, d]) => <div><h3 class="f-h3">{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="f-sec" id="contact">
+    <div class="f-w ct">
+      <div>
+        <h2 class="f-h2">Tell us what concerns you</h2>
+        <p class="f-lead" style="margin-bottom:32px">A few lines is enough. We will come back to you with questions, not a sales script.</p>
+        <h3 class="f-h3">What happens next</h3>
+        <ol class="ct-next">{next.map((n, i) => <li><strong>{i + 1}</strong><span>{n}</span></li>)}</ol>
+        <p class="f-mut">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div class="f-form"><InquiryForm audience="consulting" /></div>
     </div>
   </section>
 </BaseLayout>
 
-<style>
-  .doors { display:flex; flex-wrap:wrap; justify-content:center; gap:2.5rem; }
-</style>
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-selector]');
+    if (!root) return;
+    var tabs = [].slice.call(root.querySelectorAll('[role=tab]'));
+    function show(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    root.classList.add('is-tabbed');
+    show(tabs[0]);
+  })();
+</script>
 
 <style>
-  /* The gate scene stays in the dark palette in both light and dark mode. */
-  .gate-hero { display:flex; flex-direction:column; height:calc(100svh - 68px); min-height:600px; max-height:1000px; padding:0; overflow:hidden;
-    background:linear-gradient(#0B0D12, #2A2230 45%, #14161B); }
-  .gate-head { text-align:center; padding:1.5rem 1rem .5rem; }
-  .gate-head .eyebrow { color:#A5ACB8; justify-content:center; margin-bottom:.6rem; }
-  .gate-head h1 { color:#ECEEF3; font-size:clamp(1.7rem, 3.4vw, 2.8rem); margin:0; max-width:none; }
-  .gate-head .accent { color:#FF5533; }
-  .gate-row { flex:1; display:flex; min-height:0; }
+  h3, h4, ol, p, dl, dd { margin-top:0; }
+  ol { list-style:none; padding:0; }
+  .hm-hero { position:relative; overflow:hidden; }
+  .hm-hero-in { position:relative; padding-block:clamp(56px,8vw,92px) 80px; }
+  .hm-hero-in > :not(.hm-orb) { position:relative; z-index:1; }
+  .hm-orb { position:absolute; right:-20px; top:50%; width:520px; height:520px; margin-top:-260px; opacity:.75; pointer-events:none; }
+  .hm-orb :global(.hero-orb) { position:relative; width:100%; height:100%; inset:auto; display:block; transform:none; margin:0; max-width:none; }
+  .hm-kick { color:var(--accent); font-weight:650; font-size:clamp(1.1rem,2vw,1.5rem); margin-bottom:22px; max-width:640px; }
+  .hm-hero h1 { font-size:clamp(2.5rem,6.2vw,4.6rem); line-height:1.07; letter-spacing:-.035em; max-width:880px; margin:0; }
+  .hm-hero h1 span { display:block; }
+  .hm-lead { max-width:680px; color:var(--text); margin:28px 0 40px; }
+  .hm-btns { display:flex; flex-wrap:wrap; gap:16px; }
+  .hm-proof { background:var(--surface); border-block:1px solid var(--border); }
+  .hm-proof-in { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; padding-block:28px; }
+  .hm-proof strong { display:block; font-size:1.2rem; margin-bottom:6px; }
+  .hm-proof span { color:var(--text-muted); line-height:1.45; display:block; }
+
+  .q-head, .q-list li { display:grid; grid-template-columns:54px 1fr 1fr; gap:28px; }
+  .q-head { font-size:1.375rem; font-weight:700; padding-bottom:12px; }
+  .q-head span:last-child { padding-left:23px; }
+  .q-list li { align-items:center; border-top:1px solid var(--border); padding:22px 0; margin:0; }
+  .q-list li:last-child { border-bottom:1px solid var(--border); }
+  .q-n { color:var(--accent); font-weight:700; }
+  .q-list h3 { font-size:1.25rem; line-height:1.35; margin:0; }
+  .q-a { border-left:3px solid var(--accent); padding-left:20px; }
+  .q-a p { margin:0; }
+  .q-a .q-t { color:var(--accent); font-size:.9rem; font-weight:600; margin-top:8px; }
+
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin:32px 0 40px; }
+  .modes > div { border-top:3px solid var(--accent); padding-top:16px; }
+  .modes h3 { font-size:1.5rem; margin-bottom:8px; }
+  .modes p { line-height:1.55; }
+  .sel { border:1px solid var(--border); }
+  .sel.is-tabbed { display:grid; grid-template-columns:360px 1fr; }
+  .sel-tabs { display:none; }
+  .is-tabbed .sel-tabs { display:block; }
+  .sel-tabs button { display:block; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--border); border-left:4px solid transparent; color:var(--text); font:inherit; padding:24px 26px; cursor:pointer; }
+  .sel-tabs button[aria-selected='true'] { background:var(--surface); border-left-color:var(--accent); }
+  .sel-tabs strong { display:block; font-size:1.2rem; margin-bottom:4px; }
+  .sel-tabs span { color:var(--text-muted); font-size:.95rem; }
+  .sel-body { background:var(--surface); padding:14px clamp(18px,3vw,36px); }
+  .sel-title { padding-top:14px; }
+  .is-tabbed .sel-title { display:none; }
+  .svc { padding:22px 0; border-bottom:1px solid var(--border); }
+  .svc:last-child { border:0; }
+  .svc-h { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:4px; }
+  .svc h4 { font-size:1.3rem; margin:0; }
+  .svc p { margin:0; }
+  .svc .svc-get { font-size:.95rem; margin-top:8px; }
+  .svc-get strong { color:var(--accent); }
+  .tag { flex:none; font-size:.875rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); border-radius:20px; padding:5px 12px; }
+
+  .bl-top { display:grid; grid-template-columns:1fr 1.25fr; gap:56px; margin-bottom:48px; }
+  .bl-areas > div { display:grid; grid-template-columns:200px 1fr; gap:18px; padding:13px 0; border-bottom:1px solid var(--border); }
+  .bl-areas dt { font-weight:650; }
+  .bl-areas dd { margin:0; color:var(--text-muted); }
+  .doc { background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--accent); padding:clamp(18px,3vw,30px); }
+  .doc-tag { color:var(--accent); font-weight:600; margin-bottom:12px; }
+  .doc table { width:100%; border-collapse:collapse; }
+  .doc th, .doc td { text-align:left; vertical-align:top; border-top:1px solid var(--border); padding:16px 18px 16px 0; line-height:1.45; }
+  .doc th { font-size:1.1rem; }
+  .doc-p { color:var(--accent); font-weight:700; }
+  .next-step { margin-top:48px; border-top:2px solid var(--accent); padding-top:30px; }
+  .next-step h3 { font-size:clamp(1.5rem,2.6vw,2rem); margin-bottom:10px; }
+  .next-step a { font-weight:700; font-size:1.125rem; }
+
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .steps li { border-top:2px solid var(--accent); padding-top:22px; display:flex; flex-direction:column; margin:0; }
+  .st-n { color:var(--accent); font-size:2.1rem; font-weight:700; line-height:1.2; margin-bottom:8px; }
+  .st-d { flex:1; }
+  .st-o { border-top:1px solid var(--border); padding-top:16px; min-height:96px; }
+  .st-o strong { display:block; color:var(--accent); margin-bottom:5px; }
+  .warranty { margin:36px 0 0; background:var(--surface); border:1px solid var(--border); padding:20px 26px; }
+  .why { display:grid; grid-template-columns:1fr 1fr; column-gap:56px; }
+  .why > div { border-top:2px solid var(--accent); padding:24px 0 20px; }
+  .why p { font-size:1.125rem; line-height:1.6; }
+
+  .ct { display:grid; grid-template-columns:1fr 1.15fr; gap:56px; }
+  .ct-next li { display:grid; grid-template-columns:36px 1fr; padding:15px 0; border-top:1px solid var(--border); margin:0; }
+  .ct-next strong { color:var(--accent); font-size:1.25rem; }
+
+  @media (max-width:900px) {
+    .hm-orb { opacity:.3; right:-220px; }
+    .hm-proof-in, .modes { grid-template-columns:1fr; gap:20px; }
+    .q-head { display:none; }
+    .q-list li { grid-template-columns:36px 1fr; gap:12px 16px; align-items:start; }
+    .q-a { grid-column:2; }
+    .sel.is-tabbed, .bl-top, .ct { grid-template-columns:1fr; }
+    .bl-top, .ct { gap:32px; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .why { grid-template-columns:1fr; }
+  }
+  @media (max-width:640px) {
+    .hm-hero h1 { font-size:2.2rem; }
+    .is-tabbed .sel-tabs { display:grid; grid-template-columns:1fr 1fr; }
+    .sel-tabs button { padding:14px 12px; border-left-width:3px; border-right:1px solid var(--border); }
+    .sel-tabs strong { font-size:1rem; line-height:1.3; margin:0; }
+    .sel-tabs span { display:none; }
+    .steps { grid-template-columns:1fr; }
+    .bl-areas > div { grid-template-columns:1fr; gap:4px; }
+    .svc-h { flex-wrap:wrap; }
+    .doc thead { display:none; }
+    .doc tr, .doc td { display:block; }
+    .doc tr { border-top:1px solid var(--border); padding:12px 0; }
+    .doc td { border:0; padding:5px 0; }
+    .doc td::before { content:attr(data-l); display:block; font-size:.8rem; color:var(--accent); }
+  }
 </style>

@@ -76,7 +76,7 @@ export const features = {
 export const scheduling = {
   provider: 'form' as 'form' | 'mailto' | 'calendly' | 'cal' | 'savvycal' | 'tidycal',
   url: '',
-  buttonLabel: 'Book Discovery',
+  buttonLabel: 'Book a discovery call',
 } as const;
 
 export type Theme = 'dark' | 'light';

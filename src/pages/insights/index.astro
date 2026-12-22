@@ -1,15 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import InsightCards from '../../components/InsightCards.astro';
+import InsightList from '../../components/InsightList.astro';
 import InsightNav from '../../components/InsightNav.astro';
-import { getAllInsights, getSecurityNews, getThreatBriefs, readingTime, formatDate } from '../../data/insights';
+import { getAllInsights } from '../../data/insights';
 import { site } from '../../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const posts = await getAllInsights();
-const news = (await getSecurityNews()).slice(0, 3);
-const briefs = (await getThreatBriefs()).slice(0, 3);
-
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
@@ -32,47 +29,21 @@ const jsonLd = {
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }]}
   jsonLd={jsonLd}
 >
-  <section class="hero hero-compact">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <p class="eyebrow" data-reveal>Insights</p>
-      <h1 data-reveal data-delay="1">Field notes on <span class="accent">security teams.</span></h1>
-      <p class="hero-sub" data-reveal data-delay="2">
-        What changed, what it means and what to check, with public sources listed.
-      </p>
-      <p class="dim text-mono caption" data-reveal data-delay="3"><a href={site.linkedin} target="_blank" rel="noopener noreferrer">Follow Fortium on LinkedIn for new articles →</a></p>
-    </div>
-  </section>
-
-  <section style="padding-top:1rem">
-    <div class="container">
-      <InsightNav current="/insights" />
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="container">
-      <p class="eyebrow">Security news</p>
-      <h2 style="margin:0.25rem 0 0.5rem">What changed in regulation, leadership and policy, and what it means for security teams.</h2>
-      {news.length > 0 ? (
-        <div style="margin-top:1rem"><InsightCards posts={news} heading="h3" /></div>
-      ) : (
-        <p class="muted">The first security news articles are on the way.</p>
-      )}
-      <p style="margin-top:1rem"><a class="text-accent" href={`${base}/insights/security-news/`}>All security news →</a></p>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="container">
-      <p class="eyebrow">Threat briefs</p>
-      <h2 style="margin:0.25rem 0 0.5rem">Short, sourced briefs on threats security teams should check this week.</h2>
-      {briefs.length > 0 ? (
-        <div style="margin-top:1rem"><InsightCards posts={briefs} heading="h3" cta="Read brief →" showDescription={false} /></div>
-      ) : (
-        <p class="muted">The first threat briefs are on the way.</p>
-      )}
-      <p style="margin-top:1rem"><a class="text-accent" href={`${base}/insights/threat-briefs/`}>All threat briefs →</a></p>
+  <div class="f-w top">
+    <h1 class="f-h1">What leaders should know,<br /><span class="f-acc">and what to check.</span></h1>
+    <p class="f-lead">Security news and threat briefs, written for business decisions, with public sources listed.</p>
+    <div style="margin-top:34px"><InsightNav current="/insights" /></div>
+  </div>
+  <div class="f-w"><InsightList posts={posts} /></div>
+  <section class="f-sec f-cta" style="border-top:1px solid var(--border)">
+    <div class="f-w">
+      <h2 class="f-h2">Wondering if this affects you?</h2>
+      <p>Tell us what you run, and we will talk through what to check.</p>
+      <a class="f-btn" href={`${base}/contact/`}>Book a discovery call</a>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .top { padding-block:clamp(44px,6vw,64px) 36px; }
+</style>

@@ -1,77 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
-import DecryptText from '../components/DecryptText.astro';
 import { site } from '../config';
 
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  url: 'https://www.fortiumgroup.co/contact/',
-  name: 'Contact Fortium Group',
-  mainEntity: {
-    '@type': 'Organization',
-    name: 'Fortium Group',
-    email: site.email,
-    sameAs: site.linkedin,
-  },
+  '@context': 'https://schema.org', '@type': 'ContactPage',
+  url: 'https://www.fortiumgroup.co/contact/', name: 'Contact Fortium Group',
+  mainEntity: { '@type': 'Organization', name: 'Fortium Group', email: site.email, sameAs: site.linkedin },
 };
+const next = [
+  'We reply within two business days.',
+  'We hold a short discovery call to understand the concern.',
+  'If we can help, you get a written scope and clear deliverables.',
+];
 ---
 <BaseLayout
   title="Contact Fortium Group"
-  description="Talk to Fortium Group about your security priorities. We read every message personally."
+  description="Tell Fortium Group what concerns you. We reply within two business days."
   path="/contact"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]}
   jsonLd={jsonLd}
 >
-  <section class="hero hero-compact">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <p class="eyebrow" data-reveal>Contact</p>
-      <h1 data-reveal data-delay="1">Tell us your <span class="serif-accent">priorities.</span></h1>
-      <p class="hero-sub" data-reveal data-delay="2">
-        Tell us what you need help with. We read every message personally and reply within one business day.
-      </p>
-    </div>
-  </section>
-
-  <section style="padding-top:1rem">
-    <div class="container">
-      <div class="split">
-        <div class="panel panel-accent" data-reveal style="padding:2rem">
-          <h2 style="margin-top:0; font-size:1.5rem">Send a message</h2>
-          <InquiryForm audience="consulting" />
-        </div>
-        <div data-reveal data-delay="1">
-          <p class="eyebrow">Direct channels</p>
-          <h2 style="font-size:1.5rem">Other ways to reach us.</h2>
-          <ul style="list-style:none; padding:0; display:grid; gap:1rem; margin-top:1.5rem">
-            <li class="panel" style="padding:1.25rem">
-              <p class="muted text-mono" style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; margin:0">Email</p>
-              <p style="margin:0.35rem 0 0; font-size:1.05rem"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-            </li>
-            <li class="panel" style="padding:1.25rem">
-              <p class="muted text-mono" style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; margin:0">LinkedIn</p>
-              <p style="margin:0.35rem 0 0; font-size:1.05rem"><a href={site.linkedin} rel="noopener" target="_blank">linkedin.com/company/fortium-group</a></p>
-            </li>
-            <li class="panel" style="padding:1.25rem">
-              <p class="muted text-mono" style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; margin:0">What happens next</p>
-              <ol style="margin:0.75rem 0 0; padding-left:1.1rem; display:grid; gap:0.35rem; font-size:0.95rem; color: var(--text)">
-                <li>You send the message — we read it personally.</li>
-                <li>We reply within 1 business day with a time to talk.</li>
-                <li>30-minute working session — no slide decks, no pitch.</li>
-              </ol>
-            </li>
-          </ul>
-          <hr class="divider" style="margin:2rem 0" />
-          <div>
-            <p class="eyebrow">Response time</p>
-            <p>
-              <strong>Initial reply within 1 business day.</strong> All inquiries are reviewed personally by our team — no bot triage, no autoresponders.
-            </p>
-          </div>
-        </div>
+  <section class="f-sec">
+    <div class="f-w ct">
+      <div>
+        <h1 class="f-h1">Tell us what <span class="f-acc">concerns you.</span></h1>
+        <p class="f-lead" style="margin-bottom:32px">A few lines is enough. We will come back to you with questions, not a sales script.</p>
+        <h2>What happens next</h2>
+        <ol>{next.map((n, i) => <li><strong>{i + 1}</strong><span>{n}</span></li>)}</ol>
+        <p class="f-mut">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a><br />Or find us on <a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a>.</p>
       </div>
+      <div class="f-form"><InquiryForm audience="consulting" /></div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .ct { display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:start; }
+  h2 { font-size:1.3rem; margin:0 0 14px; }
+  ol { list-style:none; padding:0; margin:0 0 24px; }
+  li { display:grid; grid-template-columns:36px 1fr; padding:15px 0; border-top:1px solid var(--border); margin:0; }
+  li strong { color:var(--accent); font-size:1.25rem; }
+  @media (max-width:900px) { .ct { grid-template-columns:1fr; gap:32px; } }
+</style>

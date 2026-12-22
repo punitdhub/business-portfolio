@@ -3,7 +3,7 @@
 > Fortium Group is a Toronto-based cybersecurity and AI security consulting firm, established in 2023. It provides advisory, assessments and project-based implementation for organizations in Canada and the US.
 
 ## Services
-Vulnerability management, cloud security (Azure and AWS), security assessments, endpoint and EDR, email and anti-phishing, security awareness, network security, SIEM/SOAR/SOC setup, incident response readiness, security architecture.
+Vulnerability management, cloud security (Azure and AWS), security assessments, product security review, AI security review, endpoint and EDR, email and anti-phishing, security awareness, network security, SIEM/SOAR/SOC setup, incident response readiness, security architecture.
 
 ## Pages
 - https://www.fortiumgroup.co/ : Overview and security baseline assessment
